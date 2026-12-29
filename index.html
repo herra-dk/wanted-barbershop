@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANTED Barbershop · Връбница 2, София</title>
+<meta name="description" content="WANTED Barbershop, ж.к. Връбница 2, бл. 630, София (до Надежда). Подстрижка 15 €. Тел. 0882 599 099. You are wanted for a sharper look.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Oswald.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Onest";src:url(fonts/Onest.ttf) format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fonts/Oswald.ttf) format("truetype");font-weight:200 700;font-display:swap}
+
+:root{
+  --ink:#0b0b0b;
+  --ink-2:#141414;
+  --paper:#f2f0ec;
+  --mute:rgba(242,240,236,.56);
+  --line:rgba(242,240,236,.18);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --pad:clamp(20px,4.4vw,64px);
+  --glass:rgba(14,14,14,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:"Onest",system-ui,sans-serif;font-weight:300;color:var(--paper);background:var(--ink);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.is-loading{overflow:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+::selection{background:var(--paper);color:var(--ink)}
+.cap{font-family:"Oswald",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.32em;font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- film grain + vignette ---------- */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:90;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* ---------- loader ---------- */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center}
+.loader__logo{width:min(56vw,440px);color:var(--paper);clip-path:inset(0 100% 0 0)}
+.loader__bar{position:absolute;left:50%;bottom:14vh;width:120px;height:1px;background:var(--line);transform:translateX(-50%);overflow:hidden}
+.loader__bar i{position:absolute;inset:0;background:var(--paper);transform:scaleX(0);transform-origin:left}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:18px var(--pad);pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s var(--ease);
+  background:linear-gradient(180deg,rgba(11,11,11,.92) 0%,rgba(11,11,11,.6) 55%,transparent 100%)}
+.bar.is-scrolled::before{opacity:1}
+.bar__logo{width:112px;color:var(--paper);opacity:0;transform:translateY(-8px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.bar.is-scrolled .bar__logo{opacity:1;transform:none}
+.bar__right{display:flex;gap:10px;align-items:center}
+.glass{background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.icon-btn{width:46px;height:46px;border-radius:50%;background:none;border:0;display:grid;place-items:center;color:var(--paper);cursor:pointer;transition:background .5s var(--ease)}
+.icon-btn:hover{background:rgba(242,240,236,.12)}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px;border-radius:999px;color:var(--paper);cursor:pointer;
+  font-family:"Oswald",sans-serif;font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;transition:background .5s var(--ease),color .5s var(--ease)}
+.pill:hover{background:var(--paper);color:var(--ink)}
+.pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.pill--solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.pill--solid:hover{background:transparent;color:var(--paper)}
+.sound .on{display:none}.sound.is-on .on{display:block}.sound.is-on .off{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center}
+.media{position:absolute;inset:0;overflow:hidden;background:var(--ink)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .media img,.hero .media video{transform:scale(1.12);filter:grayscale(1) contrast(1.05) brightness(.4) blur(1.5px)}
+.hero .media video{opacity:0;transition:opacity 1.8s var(--ease)}
+.hero .media video.is-on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 30%,rgba(11,11,11,.75) 100%),linear-gradient(180deg,rgba(11,11,11,.5) 0%,transparent 30%,transparent 60%,var(--ink) 100%)}
+.hero__inner{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(22px,4vh,40px);padding:0 var(--pad)}
+.hero__logo{width:min(78vw,640px);color:var(--paper);filter:drop-shadow(0 10px 40px rgba(0,0,0,.5))}
+.hero__meta{display:flex;gap:18px;align-items:center;color:var(--mute)}
+.hero__meta i{width:28px;height:1px;background:var(--line)}
+.hero__scroll{position:absolute;z-index:2;bottom:28px;left:50%;transform:translateX(-50%);width:1px;height:54px;background:var(--line);overflow:hidden}
+.hero__scroll::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--paper);animation:drip 2.4s var(--ease) infinite}
+@keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+
+/* ---------- manifesto ---------- */
+.manifesto{padding:clamp(120px,22vh,240px) var(--pad);max-width:1500px;margin:0 auto}
+.manifesto .cap{color:var(--mute);margin-bottom:36px;display:block}
+.manifesto h2{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;line-height:.98;letter-spacing:-.01em;
+  font-size:clamp(46px,9.6vw,168px)}
+.manifesto h2 em{font-style:normal;font-weight:600}
+.manifesto h2 .ghost{color:transparent;-webkit-text-stroke:1px rgba(242,240,236,.7)}
+.line-mask{overflow:hidden;padding-bottom:.04em}
+
+/* ---------- price ---------- */
+.price{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 var(--pad)}
+.price__row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:clamp(40px,8vh,90px) 0}
+.price__name{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(34px,5.4vw,84px);line-height:1}
+.price__name small{display:block;margin-top:18px;font-family:"Onest";text-transform:none;font-size:15px;color:var(--mute);letter-spacing:0}
+.price__num{font-family:"Oswald",sans-serif;font-weight:500;font-size:clamp(110px,20vw,320px);line-height:.78;letter-spacing:-.03em;display:flex;align-items:flex-start}
+.price__num sup{font-size:.28em;font-weight:300;margin:.08em 0 0 .08em;letter-spacing:0}
+
+/* ---------- visit ---------- */
+.visit{padding:clamp(100px,18vh,200px) var(--pad);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,6vw,100px);align-items:end;max-width:1500px;margin:0 auto}
+.visit h2{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(56px,10vw,170px);line-height:.9;letter-spacing:-.01em}
+.visit h2 span{display:block}
+.visit__list{list-style:none;border-top:1px solid var(--line)}
+.visit__list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.visit__list .cap{color:var(--mute)}
+.visit__list a{display:inline-flex;gap:10px;align-items:center;transition:opacity .4s}
+.visit__list a:hover{opacity:.6}
+.visit__list svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.visit__cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- footer ---------- */
+.foot{padding:60px var(--pad) 40px;display:flex;flex-direction:column;align-items:center;gap:28px;border-top:1px solid var(--line)}
+.foot__logo{width:min(70vw,980px);color:var(--paper);opacity:.95}
+.foot__row{width:100%;display:flex;justify-content:space-between;color:var(--mute);gap:20px;flex-wrap:wrap}
+
+/* ---------- nav ---------- */
+.nav{display:flex;gap:2px;padding:4px;border-radius:999px;height:46px;align-items:center}
+.nav a{height:36px;display:grid;place-items:center;padding:0 16px;border-radius:999px;font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--mute);transition:color .5s var(--ease),background .5s var(--ease)}
+.nav a:hover,.nav a.is-active{color:var(--paper);background:rgba(242,240,236,.1)}
+.menu-btn{display:none}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(11,11,11,.86);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s}
+.sheet.is-open{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
+.sheet a{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(44px,13vw,72px);line-height:1.08;display:block;
+  transform:translateY(24px);opacity:0;transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.sheet.is-open a{transform:none;opacity:1}
+.sheet.is-open a:nth-child(2){transition-delay:.05s}.sheet.is-open a:nth-child(3){transition-delay:.1s}.sheet.is-open a:nth-child(4){transition-delay:.15s}.sheet.is-open a:nth-child(5){transition-delay:.2s}.sheet.is-open a:nth-child(6){transition-delay:.25s}
+.sheet__close{position:absolute;top:18px;right:var(--pad)}
+
+/* ---------- section head ---------- */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(36px,6vh,64px)}
+.shead h2{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(44px,7vw,110px);line-height:.95}
+.shead .cap{color:var(--mute)}
+.wrap{max-width:1500px;margin:0 auto;padding:clamp(100px,18vh,200px) var(--pad) 0}
+
+/* ---------- about ---------- */
+.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,110px);align-items:start}
+.about__lead{font-size:clamp(22px,2.3vw,34px);line-height:1.35;font-weight:300}
+.about__lead b{font-weight:500}
+.about__facts{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);margin-top:clamp(40px,7vh,80px)}
+.about__facts li{padding:26px 0 0;border-right:1px solid var(--line);padding-right:20px}
+.about__facts li+li{padding-left:24px}
+.about__facts li:last-child{border-right:0}
+.about__facts strong{display:block;font-family:"Oswald",sans-serif;font-weight:400;font-size:clamp(34px,4vw,60px);line-height:1;margin-bottom:10px}
+.about__facts .cap{color:var(--mute)}
+.about__p{color:var(--mute);font-size:16px;line-height:1.7;max-width:46ch}
+.about__p+.about__p{margin-top:18px}
+
+/* ---------- products ---------- */
+.products{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.prod{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 26px 26px;min-height:clamp(300px,34vw,440px);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:background .8s var(--ease)}
+.prod::before{content:"";position:absolute;inset:0;background:var(--paper);transform:scaleY(0);transform-origin:bottom;transition:transform .8s var(--ease);z-index:0}
+.prod>*{position:relative;z-index:1;transition:color .8s var(--ease)}
+.prod:hover::before{transform:scaleY(1)}
+.prod:hover>*{color:var(--ink)}
+.prod__n{color:var(--mute)}
+.prod__icon{width:clamp(70px,7vw,104px);height:auto;margin:30px auto;stroke:currentColor;fill:none;stroke-width:.9;stroke-linecap:round;stroke-linejoin:round;color:var(--paper);transition:transform 1s var(--ease),color .8s var(--ease)}
+.prod:hover .prod__icon{transform:translateY(-6px) rotate(-4deg)}
+.prod h3{font-family:"Oswald",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.04em}
+.prod p{color:var(--mute);font-size:14px;line-height:1.55;margin-top:8px}
+.prod:hover p,.prod:hover .prod__n{color:rgba(11,11,11,.6)}
+.prod__foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+
+/* ---------- booking ---------- */
+.book{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.book__col{padding:clamp(24px,3vw,44px)}
+.book__col+.book__col{border-left:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:var(--mute)}
+.step b{width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;font-size:11px;letter-spacing:0;color:var(--paper)}
+.cal__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.cal__month{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(26px,2.6vw,38px);line-height:1}
+.cal__nav{display:flex;gap:8px}
+.cal__nav .icon-btn{width:40px;height:40px;border:1px solid var(--line)}
+.cal__nav .icon-btn svg{width:16px;height:16px}
+.cal__nav .icon-btn:disabled{opacity:.25;cursor:default}
+.cal__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 4px}
+.cal__dow{text-align:center;padding:8px 0;color:var(--mute);font-size:10px}
+.day{width:100%;max-width:46px;justify-self:center;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:15px;font-family:"Onest";font-weight:300;color:var(--paper);background:none;border:1px solid transparent;cursor:pointer;
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+@media (hover:hover){.day:hover:not(:disabled){border-color:var(--line)}}
+.day:disabled{color:rgba(242,240,236,.2);cursor:default}
+.day.is-today{border-color:rgba(242,240,236,.35)}
+.day.is-sel{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.day.is-blank{visibility:hidden}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;min-height:140px;align-content:start}
+.slot-btn{height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--paper);font-family:"Onest";font-size:14px;font-weight:300;cursor:pointer;
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+@media (hover:hover){.slot-btn:hover:not(:disabled){border-color:var(--paper)}}
+.slot-btn:disabled{opacity:.22;text-decoration:line-through;cursor:default}
+.slot-btn.is-sel{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.slots__empty{grid-column:1/-1;color:var(--mute);font-size:14px;padding:12px 0}
+.form{display:grid;gap:10px;margin-top:30px}
+.field{position:relative}
+.field input{width:100%;height:54px;border-radius:999px;border:1px solid var(--line);background:rgba(242,240,236,.03);color:var(--paper);padding:0 22px;
+  font-family:"Onest";font-size:15px;font-weight:300;outline:none;transition:border-color .4s var(--ease)}
+.field input::placeholder{color:rgba(242,240,236,.4)}
+.field input:focus{border-color:var(--paper)}
+.field input:invalid:not(:placeholder-shown){border-color:rgba(242,240,236,.5)}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4px 4px;color:var(--mute);font-size:14px}
+.sum strong{color:var(--paper);font-weight:400}
+.form .pill{width:100%;justify-content:center;height:54px;border:1px solid var(--paper);font-size:13px}
+.form .pill:disabled{opacity:.3;cursor:default;pointer-events:none}
+.form__note{font-size:12px;color:var(--mute);text-align:center;margin-top:4px;min-height:1em}
+.done{display:none;grid-column:1/-1;text-align:center;padding:clamp(40px,8vh,80px) 10px}
+.done svg{width:64px;height:64px;stroke:var(--paper);fill:none;stroke-width:1;margin:0 auto 26px}
+.done svg path{stroke-dasharray:40;stroke-dashoffset:40}
+.book.is-done .done{display:block}
+.book.is-done .done svg path{animation:tick 1s .2s var(--ease) forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+.book.is-done .pick{display:none}
+.done h3{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(32px,3.4vw,48px);line-height:1;margin-bottom:14px}
+.done p{color:var(--mute);line-height:1.6}
+.done .pill{margin-top:28px}
+.book__hours{margin-top:26px;color:var(--mute);font-size:13px;line-height:1.7}
+
+/* ---------- reminder choice, loyalty card, invite ---------- */
+.remind{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 4px 0}
+.remind__l{color:var(--mute);font-size:13px}
+.remind__opts{display:flex;gap:6px}
+.remind label{position:relative;cursor:pointer}
+.remind input{position:absolute;opacity:0;pointer-events:none}
+.remind label span{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute);transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.remind input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.remind input:focus-visible+span{outline:1px solid var(--paper);outline-offset:2px}
+.book__card{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--mute);font:300 13px/1.5 "Onest";text-align:left;cursor:pointer;width:100%;transition:border-color .5s var(--ease)}
+.book__card:hover{border-color:rgba(242,240,236,.4)}
+.book__card b{color:var(--paper);font-weight:400}
+.book__dots{display:flex;gap:4px;flex:0 0 auto}
+.book__dots i{width:9px;height:9px;border-radius:50%;background:var(--paper)}
+.book__dots i.o{background:none;border:1px solid var(--line)}
+.done__acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.done__acts .pill{margin:0}
+.done__ics svg{width:16px;height:16px}
+.done__card{margin-top:22px;font-size:13px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;margin:0 0 22px;background:rgba(242,240,236,.02)}
+.card__head{display:flex;justify-content:space-between;color:var(--mute);margin-bottom:14px}
+.card__n{color:var(--paper)}
+.card__dots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 8px}
+.stampd{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .8s var(--ease),border-color .8s var(--ease)}
+.stampd svg{width:58%;color:var(--ink);opacity:0;transform:scale(.6) rotate(-20deg);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.stampd.is-on{background:var(--paper);border-color:var(--paper)}
+.stampd.is-on svg{opacity:1;transform:none}
+.stampd.is-gift{border-style:dashed;border-color:rgba(242,240,236,.45)}
+.stampd.is-gift::after{content:attr(data-g);position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.card__dots{padding-bottom:16px}
+.card__next{color:var(--mute);font-size:13px;line-height:1.5;margin-top:6px}
+.card__next b{color:var(--paper);font-weight:400}
+.invite{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 22px}
+.invite__txt{font-size:14px;line-height:1.45}
+.invite__txt b{display:block;font-weight:400}
+.invite__txt span{color:var(--mute);font-size:12px}
+
+.loyal{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(26px,4vh,40px) 0;border-top:1px solid var(--line)}
+.loyal__txt p{color:var(--mute);font-size:15px;line-height:1.6;margin-top:10px;max-width:42ch}
+.loyal__txt b{color:var(--paper);font-weight:400}
+.loyal__dots{display:flex;gap:7px}
+.loyal__dots i{width:clamp(14px,1.4vw,20px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line)}
+.loyal__dots i.on{background:var(--paper);border-color:var(--paper)}
+.loyal__dots i.g{border-style:dashed;border-color:rgba(242,240,236,.5)}
+.newacc{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:12px}
+.newacc p{color:var(--mute);font-size:14px;line-height:1.5}.newacc b{color:var(--paper);font-weight:400}
+.newacc .pill{width:100%;justify-content:center;height:52px;border:1px solid var(--line)}
+.tick{display:flex;gap:12px;align-items:flex-start;color:var(--mute);font-size:13px;line-height:1.5;padding:6px 6px 0;cursor:pointer}
+.tick input{position:absolute;opacity:0;pointer-events:none}
+.tick span{flex:0 0 18px;height:18px;border-radius:5px;border:1px solid var(--line);margin-top:1px;display:grid;place-items:center;transition:background .4s var(--ease),border-color .4s var(--ease)}
+.tick input:checked+span{background:var(--paper);border-color:var(--paper)}
+.tick input:checked+span::after{content:"";width:8px;height:4px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-1px) rotate(-45deg)}
+.tick input:focus-visible+span{outline:1px solid var(--paper);outline-offset:2px}
+.notif{display:grid;gap:4px;margin:0 0 22px}
+.notif .field{margin:8px 0 6px}
+.notif .field input{height:48px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sw b{display:block;font-weight:400;font-size:14px}
+.sw small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{flex:0 0 42px;height:24px;border-radius:12px;border:1px solid var(--line);position:relative;transition:background .5s var(--ease),border-color .5s var(--ease)}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--mute);transition:transform .5s var(--ease),background .5s var(--ease)}
+.sw input:checked~i{background:var(--paper);border-color:var(--paper)}
+.sw input:checked~i::after{transform:translateX(18px);background:var(--ink)}
+.sw input:focus-visible~i{outline:1px solid var(--paper);outline-offset:2px}
+.notif__ok{min-height:1.2em;font-size:12px;color:var(--mute);text-align:right;padding-top:6px}
+
+/* ---------- account modal ---------- */
+.acct__ini{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.06em;display:none}
+.acct.is-in svg{display:none}.acct.is-in .acct__ini{display:block}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;visibility:hidden}
+.modal.is-open{visibility:visible}
+.modal__bg{position:absolute;inset:0;background:rgba(11,11,11,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .6s var(--ease)}
+.modal.is-open .modal__bg{opacity:1}
+.modal__card{position:relative;width:min(440px,100%);max-height:calc(100svh - 40px);overflow:auto;border-radius:22px;padding:34px clamp(22px,4vw,36px) 30px;
+  background:rgba(20,20,20,.72);border:1px solid var(--line);-webkit-backdrop-filter:blur(26px) saturate(1.1);backdrop-filter:blur(26px) saturate(1.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 120px rgba(0,0,0,.6);
+  opacity:0;transform:translateY(24px) scale(.985);transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.modal.is-open .modal__card{opacity:1;transform:none}
+.modal__x{position:absolute;top:14px;right:14px;width:40px;height:40px}
+.modal h3{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:34px;line-height:1;margin-bottom:8px}
+.modal .lead{color:var(--mute);font-size:14px;line-height:1.55;margin-bottom:24px}
+.view{display:none}.view.is-on{display:block}
+.vform{display:grid;gap:10px}
+.vform .pill{width:100%;justify-content:center;height:52px;border:1px solid var(--paper)}
+.vform .pill:disabled{opacity:.35;pointer-events:none}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);margin:8px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-google{border:1px solid var(--line)!important}
+.btn-google svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.swap{margin-top:18px;text-align:center;color:var(--mute);font-size:14px}
+.swap button,.linkish{background:none;border:0;color:var(--paper);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.err{min-height:1.2em;color:var(--paper);font-size:13px;text-align:center;opacity:.8}
+.demo-hint{margin-top:16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:12px;line-height:1.6}
+.mine{list-style:none;margin:6px 0 22px;border-top:1px solid var(--line)}
+.mine li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mine li small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.mine__empty{color:var(--mute);font-size:14px;padding:14px 0}
+.chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--paper);font-family:"Onest";font-size:13px;cursor:pointer;white-space:nowrap;transition:background .4s var(--ease),color .4s var(--ease)}
+.chip:hover{background:var(--paper);color:var(--ink)}
+.chip.is-warn{background:var(--paper);color:var(--ink)}
+.acct-actions{display:grid;gap:10px}
+.acct-actions .pill{width:100%;justify-content:center;height:50px}
+
+/* ---------- admin panel ---------- */
+.admin{position:fixed;inset:0;z-index:65;background:var(--ink);display:flex;flex-direction:column;visibility:hidden;opacity:0;transform:translateY(16px);
+  transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.admin.is-open{visibility:visible;opacity:1;transform:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.admin__top{display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);border-bottom:1px solid var(--line)}
+.admin__top h3{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:26px;display:flex;align-items:center;gap:14px}
+.admin__top h3 svg{width:92px;color:var(--paper)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px var(--pad);scrollbar-width:none;border-bottom:1px solid var(--line);flex:0 0 auto}
+.days::-webkit-scrollbar{display:none}
+.dchip{flex:0 0 auto;width:58px;height:70px;border-radius:16px;border:1px solid var(--line);background:none;color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  font-family:"Onest";transition:background .4s var(--ease),color .4s var(--ease)}
+.dchip span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.dchip b{font-family:"Oswald",sans-serif;font-weight:400;font-size:22px}
+.dchip i{font-style:normal;font-size:10px;color:var(--mute)}
+.dchip.is-sel{background:var(--paper);color:var(--ink)}.dchip.is-sel span,.dchip.is-sel i{color:rgba(11,11,11,.6)}
+.dchip:disabled{opacity:.25;cursor:default}
+.admin__sum{padding:14px var(--pad);color:var(--mute);display:flex;justify-content:space-between;gap:10px;flex:0 0 auto}
+.admin__list{list-style:none;flex:1;overflow:auto;padding:0 var(--pad) 40px;-webkit-overflow-scrolling:touch}
+.arow{border-bottom:1px solid var(--line)}
+.arow__main{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;min-height:62px;width:100%;background:none;border:0;color:var(--paper);text-align:left;font:inherit;cursor:pointer;padding:6px 0}
+.arow__t{font-family:"Oswald",sans-serif;font-size:20px;font-weight:400}
+.arow__who{font-size:15px;line-height:1.3}
+.arow__who small{display:block;color:var(--mute);font-size:12px}
+.arow.is-free .arow__who{color:rgba(242,240,236,.35)}
+.arow.is-past{opacity:.35}
+.tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--mute)}
+.plus{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.plus svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.4;fill:none}
+.arow__form{display:none;grid-template-columns:1fr 1fr auto;gap:8px;padding:0 0 14px}
+.arow.is-edit .arow__form{display:grid}
+.arow__form input{height:46px;border-radius:999px;border:1px solid var(--line);background:rgba(242,240,236,.04);color:var(--paper);padding:0 16px;font:300 15px "Onest";outline:none;min-width:0}
+.arow__form input:focus{border-color:var(--paper)}
+.arow__form .pill{height:46px;padding:0 18px}
+.arow__acts{display:none;gap:8px;padding:0 0 14px 76px;flex-wrap:wrap}
+.arow.is-open .arow__acts{display:flex}
+.arow__acts a.chip{display:inline-flex;align-items:center}
+.acard{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 6px 0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.acard b{color:var(--paper);font-weight:400}
+.acard .chip{height:26px;padding:0 10px;font-size:12px}
+.atabs{display:flex;gap:4px;padding:4px;border-radius:999px;margin-left:auto;margin-right:12px}
+.atabs button{height:34px;padding:0 14px;border-radius:999px;border:0;background:none;color:var(--mute);font:400 11px "Onest";letter-spacing:.16em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .4s var(--ease),color .4s var(--ease)}
+.atabs button.is-on{background:rgba(242,240,236,.12);color:var(--paper)}
+.atabs__n:not(:empty){font-style:normal;min-width:18px;height:18px;border-radius:9px;background:var(--paper);color:var(--ink);font-size:10px;letter-spacing:0;display:grid;place-items:center;padding:0 5px}
+.rem{display:none;flex:1;overflow:auto;padding:18px var(--pad) 40px}
+.admin.is-rem .rem{display:block}
+.admin.is-rem .days,.admin.is-rem .admin__sum,.admin.is-rem .admin__list{display:none}
+.cli{display:none;flex:1;overflow:auto;padding:18px var(--pad) 40px}
+.admin.is-cli .cli{display:block}
+.admin.is-cli .days,.admin.is-cli .admin__sum,.admin.is-cli .admin__list{display:none}
+.news{display:grid;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;margin-bottom:26px;max-width:720px}
+.news .cap,.cli__head .cap{color:var(--mute)}.news .cap b,.cli__head .cap b{color:var(--paper);font-weight:400}
+.news textarea{width:100%;border-radius:14px;border:1px solid var(--line);background:rgba(242,240,236,.03);color:var(--paper);padding:14px 16px;font:300 15px/1.5 "Onest";outline:none;resize:vertical}
+.news textarea:focus{border-color:var(--paper)}
+.news__acts{display:flex;gap:8px;flex-wrap:wrap}
+.news__acts .pill{height:42px;font-size:12px}
+.news__acts .pill.is-off{opacity:.3;pointer-events:none}
+.news__note{color:var(--mute);font-size:12px}
+.cli__head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.cli__q{height:40px;border-radius:999px;border:1px solid var(--line);background:rgba(242,240,236,.03);color:var(--paper);padding:0 16px;font:300 14px "Onest";outline:none;min-width:220px}
+.cli__list{list-style:none;border-top:1px solid var(--line)}
+.cli__list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cli__tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.rem__lead{color:var(--mute);font-size:14px;line-height:1.55;max-width:52ch;margin-bottom:14px}
+.rem__list{list-style:none;border-top:1px solid var(--line)}
+.rem__list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rem__who{font-size:15px;line-height:1.35}
+.rem__who small{display:block;color:var(--mute);font-size:12px}
+.rem__acts{display:flex;gap:8px;flex-wrap:wrap}
+.rem__acts a.chip{display:inline-flex;align-items:center}
+
+/* ---------- booking tab (own full-screen view) ---------- */
+.booktab{position:fixed;inset:0;z-index:62;background:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  visibility:hidden;clip-path:inset(100% 0 0 0)}
+.booktab.is-open{visibility:visible}
+.booktab__top{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);
+  background:linear-gradient(180deg,rgba(11,11,11,.95) 0%,rgba(11,11,11,.7) 70%,transparent 100%)}
+.booktab__logo{width:112px;color:var(--paper)}
+.booktab__in{padding-top:clamp(20px,6vh,60px);padding-bottom:clamp(60px,10vh,120px)}
+.sheet__foot{display:flex;gap:10px;margin-top:40px;flex-wrap:wrap}
+.sheet__foot .pill{font-size:12px;height:44px}
+.sheet .sheet__foot{opacity:0;transform:translateY(24px);transition:transform .9s .25s var(--ease),opacity .9s .25s var(--ease)}
+.sheet.is-open .sheet__foot{opacity:1;transform:none}
+
+/* ---------- barber + certificates ---------- */
+.barber{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(36px,6vw,110px);align-items:start}
+.barber__name{font-family:"Oswald",sans-serif;font-weight:300;text-transform:uppercase;font-size:clamp(40px,5vw,78px);line-height:.95;margin-bottom:22px}
+.certs{display:grid;gap:0;border-top:1px solid var(--line)}
+.certs__cap{color:var(--mute);padding:18px 0 6px}
+.cert{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:18px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--paper);text-align:left;cursor:pointer;font:inherit}
+.cert::after{content:"";width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2f0ec' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .6s var(--ease),background-color .5s var(--ease)}
+.cert img{width:84px;height:60px;object-fit:cover;border-radius:2px;filter:grayscale(1) contrast(1.05);transition:filter .8s var(--ease)}
+.cert span{display:flex;flex-direction:column;gap:4px}
+.cert b{font-family:"Oswald",sans-serif;font-weight:400;text-transform:uppercase;font-size:18px;letter-spacing:.03em}
+.cert i{font-style:normal;color:var(--mute);font-size:13px}
+@media (hover:hover){.cert:hover img{filter:none}.cert:hover::after{transform:rotate(90deg)}}
+.lb{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:clamp(16px,4vw,60px);background:rgba(11,11,11,.82);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s;cursor:zoom-out}
+.lb.is-open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.lb img{max-width:calc(100vw - 2*clamp(16px,4vw,60px));max-height:calc(100svh - 2*clamp(16px,4vw,60px));object-fit:contain;border-radius:2px;box-shadow:0 40px 120px rgba(0,0,0,.6);transform:scale(.96);transition:transform .8s var(--ease)}
+.lb.is-open img{transform:none}
+.lb__x{position:absolute;top:18px;right:var(--pad)}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;
+  pointer-events:none;z-index:95;opacity:0;transition:opacity .6s var(--ease),width .45s var(--ease),height .45s var(--ease),margin .45s var(--ease);display:none}
+.cursor.is-on{opacity:1}.cursor.is-hover{width:54px;height:54px;margin:-27px 0 0 -27px}
+@media (pointer:fine){.cursor{display:block}}
+
+@media (max-width:820px){
+  .shead{flex-direction:column;align-items:flex-start;gap:14px}
+  .modal{place-items:end center;padding:0}
+  .modal__card{border-radius:22px 22px 0 0;width:100%;max-height:92svh;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+  .arow__form{grid-template-columns:1fr 1fr}
+  .arow__form .pill{grid-column:1/-1}
+  .arow__acts{padding-left:0}
+  .nav{display:none}.menu-btn{display:grid}
+  .about__grid{grid-template-columns:1fr}
+  .barber{grid-template-columns:1fr}
+  .cert{grid-template-columns:64px 1fr auto;gap:14px}.cert img{width:64px;height:48px}
+  .about__facts{grid-template-columns:1fr}
+  .about__facts li{border-right:0;border-bottom:1px solid var(--line);padding:22px 0!important}
+  .products{grid-template-columns:1fr 1fr}
+  .prod{min-height:280px;padding:20px 18px}
+  .book{grid-template-columns:1fr}
+  .book__col+.book__col{border-left:0;border-top:1px solid var(--line)}
+  .admin__top h3{display:none}
+  .atabs{margin-left:0}
+  .atabs button{padding:0 9px;letter-spacing:.06em;font-size:10px}
+  .loyal{grid-template-columns:1fr;gap:18px}
+  .loyal__btn{justify-self:start}
+  .cli__q{min-width:0;width:100%}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,14,14,.78)}
+  .bar__right .sound,.bar__right .acct{display:none}
+  .bar__book{padding:0 18px}
+  .visit{grid-template-columns:1fr}
+  .price__row{grid-template-columns:1fr;align-items:start}
+}
+@media (prefers-reduced-motion:reduce){.grain,.hero__scroll::after{animation:none}}
+</style>
+</head>
+<body class="is-loading">
+
+<!-- one inline copy of the vector logo, reused everywhere via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 707 273"><path fill="currentColor" fill-rule="evenodd" d="M200.72,266.67C197.61,265.51 196.71,263.13 197.72,258.81C198.77,254.34 198.37,248.95 196.58,243.41C195.06,238.70 190.53,230.25 189.53,230.25C189.38,230.25 188.44,231.00 187.44,231.92C185.41,233.78 183.87,234.58 181.54,235.00C179.66,235.33 176.98,235.01 175.53,234.27C174.25,233.61 172.59,231.74 172.27,230.59C171.45,227.63 172.63,226.31 173.83,228.85C175.78,232.97 179.30,234.07 183.50,231.86C186.25,230.41 188.61,227.25 195.25,216.12C199.66,208.72 200.57,207.10 202.64,202.97C203.70,200.86 205.05,198.27 205.63,197.24C207.21,194.46 214.22,180.65 214.61,179.56C214.79,179.04 215.84,176.77 216.94,174.50C218.03,172.23 219.58,168.96 220.37,167.25C221.15,165.53 222.45,162.72 223.25,161.00C225.39,156.40 231.26,142.48 233.32,137.12C240.30,118.96 244.88,105.00 247.29,94.50C247.55,93.33 248.11,91.31 248.53,90.00C249.31,87.57 251.50,78.41 251.99,75.50C252.15,74.61 252.77,71.34 253.37,68.25C255.37,58.03 256.23,52.78 257.12,45.38C257.33,43.59 257.72,40.66 257.99,38.88C259.85,26.22 259.44,18.97 256.58,13.72C255.10,11.00 251.55,8.54 248.36,8.03C242.99,7.18 236.14,10.36 232.37,15.44C228.73,20.36 227.33,24.83 226.49,34.25C225.72,42.93 222.12,69.26 220.89,75.21C220.70,76.13 220.36,78.11 220.13,79.62C219.90,81.14 219.05,85.41 218.25,89.12C217.44,92.84 216.20,98.63 215.49,102.00C213.81,110.00 210.22,123.85 207.62,132.38C207.16,133.89 206.60,135.84 206.38,136.72C205.39,140.59 199.61,158.29 198.50,160.88C198.20,161.56 197.01,164.82 195.84,168.12C192.44,177.74 185.19,196.39 183.74,199.28C183.34,200.06 182.10,202.99 180.99,205.79C178.81,211.22 178.36,212.15 177.78,212.38C177.20,212.60 176.97,212.17 176.75,210.39C176.57,208.91 176.34,208.42 174.71,205.88C164.91,190.64 158.15,177.38 155.87,168.93C155.38,167.11 154.48,163.99 153.88,162.00C153.27,160.01 152.37,156.74 151.87,154.75C149.98,147.15 147.87,140.27 142.77,125.00C137.39,108.87 132.18,94.57 131.42,93.81C130.49,92.89 130.43,93.01 126.45,103.00C115.97,129.33 111.82,140.77 108.89,151.38C106.50,160.04 102.57,172.18 100.88,176.12C97.99,182.87 90.24,196.58 84.46,205.18C83.03,207.31 82.95,208.05 83.91,210.32C85.11,213.18 87.46,220.35 87.89,222.48C88.72,226.59 87.89,230.13 85.62,232.23C84.19,233.54 83.37,233.93 81.33,234.27C77.93,234.83 74.89,233.64 72.04,230.62C71.07,229.59 70.18,228.75 70.06,228.75C69.42,228.75 68.62,229.85 66.69,233.38C61.65,242.62 60.08,250.41 61.64,258.47C62.34,262.11 61.46,264.46 58.93,265.64C54.78,267.57 51.70,265.34 50.10,259.25C47.58,249.62 51.18,234.66 60.11,217.62C60.88,216.15 61.50,214.64 61.50,214.24C61.50,213.82 60.74,212.01 59.75,210.06C54.84,200.40 48.20,186.38 46.85,182.81C46.52,181.95 45.76,180.26 45.16,179.06C44.56,177.86 43.98,176.59 43.87,176.25C43.77,175.91 43.02,174.06 42.20,172.16C41.38,170.25 40.00,166.93 39.13,164.78C38.25,162.63 36.96,159.47 36.25,157.75C35.55,156.03 34.52,153.28 33.98,151.62C33.43,149.97 32.54,147.50 31.99,146.12C30.27,141.76 28.63,137.10 25.91,128.88C23.33,121.08 22.89,119.60 20.14,110.00C17.96,102.38 13.61,84.18 12.99,80.12C12.70,78.20 11.87,73.63 10.90,68.62C10.55,66.84 10.03,63.74 9.74,61.75C9.46,59.76 9.01,56.83 8.75,55.25C8.13,51.48 6.61,37.92 6.12,31.76C4.94,16.91 9.39,7.84 18.83,5.83C24.59,4.61 31.80,7.80 36.43,13.62C40.29,18.46 41.85,23.92 42.38,34.50C43.05,47.65 45.38,69.28 47.87,85.25C48.22,87.52 48.79,91.23 49.14,93.50C49.49,95.77 50.04,98.81 50.37,100.25C50.70,101.69 51.25,104.34 51.59,106.12C53.02,113.66 55.89,126.24 57.91,133.88C59.77,140.88 62.74,151.42 63.75,154.62C64.28,156.28 65.28,159.48 65.99,161.75C66.70,164.02 67.66,166.89 68.13,168.12C68.60,169.36 69.82,172.85 70.83,175.88C73.63,184.22 75.17,187.75 76.01,187.75C77.24,187.75 87.65,169.59 89.36,164.46C90.06,162.35 90.18,160.43 89.71,158.55C89.29,156.84 86.90,154.58 83.31,152.50C77.51,149.13 77.22,148.85 77.06,146.57C76.90,144.29 77.93,136.07 79.03,130.88C79.59,128.27 80.09,126.06 80.14,125.98C80.19,125.89 80.96,123.13 81.85,119.85C84.62,109.61 87.72,99.92 90.75,92.00C91.40,90.28 92.02,88.59 92.12,88.25C92.22,87.91 92.84,86.33 93.50,84.75C94.17,83.17 95.63,79.62 96.76,76.88C97.88,74.12 99.13,71.28 99.54,70.55C99.94,69.82 100.95,67.69 101.78,65.80C103.90,60.98 108.80,51.49 111.93,46.15C117.24,37.06 118.19,36.10 122.86,35.14C125.18,34.66 126.22,34.65 129.34,35.12C131.53,35.45 131.99,35.45 133.42,35.12C137.32,34.22 142.42,35.10 144.66,37.06C145.13,37.48 146.31,39.15 147.26,40.77C149.46,44.50 156.27,58.08 158.09,62.38C158.85,64.16 159.88,66.53 160.39,67.62C166.70,81.35 175.45,106.87 179.37,123.05C181.87,133.35 183.64,147.30 182.68,149.15C182.04,150.37 180.43,151.66 177.96,152.90C174.65,154.56 172.65,155.88 171.55,157.13C169.65,159.29 169.23,162.57 170.41,166.12C171.22,168.57 175.19,176.43 177.92,181.00C179.03,182.86 180.39,185.16 180.95,186.12C183.09,189.84 183.91,190.57 184.82,189.56C185.74,188.55 191.19,174.70 195.76,161.75C199.69,150.64 201.10,146.44 202.37,142.12C203.01,139.93 203.92,136.94 204.38,135.50C205.39,132.35 206.87,127.15 208.13,122.38C208.63,120.45 209.43,117.53 209.90,115.88C210.37,114.22 211.27,110.57 211.89,107.75C212.52,104.93 213.30,101.56 213.62,100.25C216.31,89.33 221.23,61.33 222.48,49.75C222.78,47.07 223.17,43.52 223.37,41.88C223.56,40.23 223.90,37.30 224.12,35.38C225.18,26.21 226.02,22.02 227.37,19.17C233.26,6.70 247.58,1.57 255.81,8.98C258.50,11.39 260.32,15.24 261.01,19.94C261.43,22.85 261.19,31.16 260.55,36.00C260.26,38.13 259.84,41.62 259.61,43.75C259.39,45.88 258.98,48.86 258.71,50.38C258.44,51.89 257.84,55.54 257.38,58.50C256.22,65.93 255.02,72.08 253.22,79.80C252.38,83.42 251.31,88.06 250.85,90.12C250.38,92.19 249.50,95.51 248.90,97.50C247.17,103.24 246.09,106.91 245.28,109.90C243.75,115.50 238.96,128.87 234.54,139.88C229.79,151.71 227.53,157.05 224.13,164.50C223.34,166.22 221.86,169.48 220.83,171.75C218.46,176.99 207.66,198.72 205.05,203.50C203.96,205.49 202.10,208.87 200.91,211.00C197.75,216.64 197.73,215.56 201.10,222.50C202.67,225.73 204.31,229.18 204.73,230.17C206.92,235.26 208.83,241.91 209.63,247.19C210.62,253.74 209.59,261.71 207.38,264.61C205.90,266.55 202.89,267.48 200.72,266.67ZM511.14,263.47C508.26,263.05 506.22,262.12 504.44,260.40C502.81,258.84 502.80,257.98 504.38,256.52C506.32,254.73 506.78,254.71 508.89,256.29C510.53,257.52 511.94,258.00 513.91,258.00C516.92,258.00 518.50,256.74 518.50,254.34C518.50,251.52 517.28,250.45 511.93,248.59C506.49,246.70 504.80,245.12 503.85,241.07C502.28,234.40 506.77,229.45 514.38,229.45C518.15,229.45 522.21,230.98 523.13,232.76C523.63,233.72 523.17,234.81 521.73,236.11C520.29,237.41 519.78,237.45 518.08,236.41C514.15,234.00 510.00,235.12 510.00,238.59C510.00,240.80 511.35,242.12 514.96,243.40C520.28,245.28 522.19,246.47 523.66,248.80C525.10,251.09 525.36,254.88 524.26,257.80C522.63,262.13 517.41,264.39 511.14,263.47ZM579.50,263.50C575.50,263.08 572.59,261.13 570.93,257.77L570.12,256.14L570.12,246.76L570.12,237.38L570.93,235.69C571.92,233.59 573.91,231.45 575.60,230.65C579.65,228.75 586.09,229.06 589.69,231.34C591.87,232.71 593.55,235.37 594.01,238.17C594.33,240.10 594.32,253.32 594.00,255.03C593.70,256.62 592.57,259.01 591.53,260.27C589.52,262.68 584.52,264.03 579.50,263.50ZM203.12,263.34C204.77,262.71 206.02,254.49 205.26,249.21C204.29,242.45 201.43,235.04 196.93,227.62C194.73,223.99 194.45,223.76 193.46,224.66C192.87,225.19 192.87,226.16 193.46,227.26C193.71,227.74 194.90,229.98 196.11,232.25C201.63,242.62 203.41,250.15 202.10,257.62C201.42,261.55 201.38,262.45 201.88,263.01C202.37,263.54 202.50,263.58 203.12,263.34ZM310.15,263.00C308.41,262.67 308.50,263.54 308.50,246.45C308.50,231.12 308.50,231.00 309.02,230.48C309.53,229.97 309.72,229.96 315.96,230.05C323.24,230.16 324.17,230.36 326.30,232.23C329.44,235.00 330.02,239.31 327.74,243.08C327.19,243.99 326.75,244.89 326.75,245.09C326.75,245.29 327.42,246.10 328.25,246.89C330.01,248.58 330.68,249.85 331.04,252.13C331.71,256.48 329.77,260.23 325.83,262.16C324.61,262.76 324.07,262.84 320.42,263.02C315.52,263.27 311.47,263.26 310.15,263.00ZM442.34,263.05C442.04,263.01 441.59,262.74 441.34,262.46C440.90,261.98 440.87,261.17 440.80,248.04C440.75,240.39 440.79,233.42 440.88,232.55C441.16,229.88 440.70,230.00 450.31,230.00L458.52,230.00L459.14,230.61C459.64,231.12 459.75,231.47 459.75,232.63C459.75,235.31 459.30,235.50 452.81,235.50C447.00,235.50 447.25,235.33 447.25,239.36C447.25,241.62 447.33,242.30 447.64,242.61C448.13,243.09 447.89,243.07 452.17,243.10C456.78,243.14 457.09,243.31 457.20,245.95C457.31,248.66 457.17,248.75 452.66,248.75C448.75,248.75 447.56,249.00 447.39,249.84C447.14,251.08 447.07,255.88 447.30,256.52C447.64,257.51 447.99,257.57 453.62,257.62C456.93,257.65 458.81,257.76 459.18,257.96C459.88,258.34 460.34,259.98 460.12,261.29C459.81,263.11 459.73,263.12 450.76,263.12C446.42,263.12 442.63,263.09 442.34,263.05ZM472.66,263.02C470.61,262.73 470.73,263.84 470.81,246.45C470.87,232.03 470.90,230.99 471.32,230.57C471.72,230.18 472.38,230.12 477.20,230.05C483.10,229.96 485.11,230.18 487.17,231.12C491.13,232.92 493.20,237.29 492.49,242.32C492.13,244.84 491.31,246.45 489.27,248.61C488.29,249.63 487.50,250.68 487.50,250.94C487.50,251.43 489.75,255.44 492.08,259.10C494.24,262.49 494.06,263.00 490.69,263.00C489.26,263.00 488.24,262.87 487.80,262.64C487.37,262.42 486.31,260.97 484.88,258.65C480.66,251.82 480.72,251.91 479.61,251.52C478.74,251.22 478.50,251.22 477.88,251.52C476.87,252.01 476.74,252.73 476.78,257.53C476.81,261.79 476.66,262.60 475.81,262.84C474.81,263.12 473.80,263.18 472.66,263.02ZM537.65,263.01C535.35,262.69 535.50,263.85 535.50,246.51C535.50,228.46 535.21,230.00 538.62,230.00C541.98,230.00 541.86,229.77 541.94,236.54C541.98,239.61 542.06,242.36 542.13,242.66C542.33,243.58 543.39,243.79 547.47,243.71C552.71,243.59 552.34,244.11 552.50,236.72C552.65,229.78 552.54,230.00 555.76,230.00C559.02,230.00 558.75,228.48 558.68,246.67L558.62,262.04L558.03,262.52C557.25,263.16 553.51,263.22 552.89,262.61C552.38,262.09 552.40,262.43 552.39,256.07C552.37,248.97 552.83,249.55 547.17,249.45C541.57,249.35 542.00,248.81 542.00,256.02C542.00,262.17 541.91,262.61 540.52,263.00C539.55,263.27 539.48,263.27 537.65,263.01ZM606.96,263.09C606.60,263.02 606.09,262.74 605.84,262.46C605.40,261.98 605.37,261.28 605.36,250.41C605.33,234.46 605.45,231.05 606.04,230.46C606.46,230.04 606.99,230.00 611.81,230.00C619.66,230.00 621.71,230.49 624.07,232.88C626.21,235.05 626.62,236.28 626.62,240.38C626.62,243.63 626.58,243.97 625.97,245.28C624.21,249.02 620.91,250.91 615.67,251.18C611.70,251.39 611.90,251.09 611.75,257.10C611.63,261.65 611.59,262.02 611.10,262.51C610.56,263.05 608.44,263.35 606.96,263.09ZM340.16,262.54C339.54,261.85 339.66,260.98 341.01,256.62C342.51,251.80 346.82,237.12 348.11,232.45C348.69,230.37 349.27,230.00 351.98,230.00C355.46,230.00 355.55,230.15 357.61,238.52C357.96,239.97 358.82,242.95 359.51,245.14C361.75,252.22 364.25,260.99 364.25,261.75C364.25,262.76 363.67,263.00 361.28,263.00C358.49,263.00 358.14,262.68 357.50,259.43C356.96,256.74 356.48,255.60 355.82,255.40C355.57,255.33 353.84,255.24 351.96,255.20C347.53,255.11 347.64,255.02 346.39,259.59C345.54,262.70 345.20,263.00 342.62,263.00C340.96,263.00 340.50,262.91 340.16,262.54ZM374.52,262.34C374.01,261.69 374.00,261.48 374.00,246.45L374.00,231.23L374.61,230.61L375.23,230.00L380.93,230.00C388.77,230.01 390.93,230.58 393.39,233.32C395.43,235.59 395.88,236.89 395.86,240.50C395.84,244.79 395.39,245.92 392.71,248.54C391.60,249.62 390.75,250.66 390.75,250.93C390.75,251.20 391.82,253.12 393.12,255.22C396.50,260.65 396.75,261.09 396.75,261.83C396.75,262.74 396.11,263.00 393.83,263.00C390.77,263.00 390.99,263.22 386.65,255.89C384.36,252.02 383.73,251.39 382.21,251.39C380.39,251.39 380.25,251.79 380.25,257.12C380.25,262.97 380.23,263.00 377.12,263.00C375.17,263.00 375.00,262.96 374.52,262.34ZM407.98,262.54L407.38,262.04L407.38,246.50L407.38,230.96L407.97,230.48C408.51,230.04 409.01,230.00 414.09,230.00C421.35,230.01 423.32,230.46 425.75,232.66C428.71,235.33 429.01,240.66 426.38,243.79C425.40,244.95 425.55,245.50 427.23,246.96C429.44,248.89 430.13,250.44 430.12,253.50C430.10,257.60 428.31,260.60 424.95,262.15L423.38,262.88L415.98,262.95C408.94,263.02 408.56,263.00 407.98,262.54ZM57.49,262.20C58.11,261.54 58.13,260.79 57.57,258.58C56.96,256.13 56.95,248.17 57.56,245.38C58.61,240.51 60.98,234.99 64.98,228.05C66.97,224.60 67.15,223.74 66.14,222.58C65.64,222.00 65.45,221.92 65.08,222.15C63.98,222.82 59.56,231.35 57.06,237.62C54.30,244.57 53.33,250.32 53.98,256.00C54.64,261.75 55.87,263.94 57.49,262.20ZM585.39,257.34C586.52,256.76 587.38,255.61 587.76,254.20C587.93,253.58 588.00,250.44 587.95,245.76L587.88,238.29L587.12,237.23C586.00,235.64 584.83,235.14 582.26,235.15C579.26,235.17 577.60,235.96 576.54,237.88C576.02,238.82 575.77,252.73 576.25,254.49C576.61,255.82 577.84,257.16 579.12,257.64C580.58,258.18 584.10,258.01 585.39,257.34ZM322.50,256.98C323.90,256.20 324.52,255.33 324.68,253.93C324.86,252.39 324.40,251.20 323.25,250.16C322.02,249.05 320.94,248.75 318.06,248.75C314.78,248.75 314.75,248.79 314.75,253.02C314.75,257.65 314.88,257.80 318.89,257.67C321.00,257.60 321.59,257.49 322.50,256.98ZM421.73,256.92C424.58,255.53 424.44,251.15 421.49,249.50C420.49,248.94 420.10,248.88 417.59,248.88C413.71,248.87 413.75,248.83 413.75,253.11C413.75,257.73 413.74,257.72 418.25,257.55C420.04,257.48 420.90,257.32 421.73,256.92ZM280.62,249.60C280.35,249.55 278.38,249.40 276.25,249.26C267.41,248.68 250.43,247.36 248.60,247.12C248.03,247.04 247.36,246.82 247.10,246.63C246.65,246.30 246.66,246.27 247.33,246.02C248.07,245.73 254.23,245.19 268.88,244.12C282.70,243.10 282.53,243.11 283.21,243.66C283.66,244.03 283.82,244.47 283.92,245.63C284.21,248.90 283.27,250.04 280.62,249.60ZM353.97,249.34C354.72,248.82 354.63,247.89 353.52,244.30C352.75,241.82 352.27,241.13 351.72,241.68C351.47,241.93 349.75,247.82 349.75,248.42C349.75,249.63 352.66,250.26 353.97,249.34ZM646.03,249.28C645.57,248.82 645.50,248.46 645.50,246.49C645.50,244.40 645.55,244.18 646.14,243.59C646.69,243.03 646.92,242.97 647.95,243.10C648.60,243.18 650.76,243.36 652.75,243.50C654.74,243.64 657.67,243.87 659.25,244.01C660.83,244.14 665.33,244.48 669.25,244.76C680.96,245.58 682.75,245.81 682.75,246.50C682.75,247.19 679.51,247.51 654.25,249.24C652.26,249.38 649.71,249.57 648.59,249.65C646.74,249.80 646.52,249.77 646.03,249.28ZM387.19,245.21C390.60,243.58 390.39,236.91 386.89,235.76C385.88,235.42 382.10,235.31 381.30,235.59C380.42,235.90 380.25,236.72 380.25,240.63C380.25,244.66 380.44,245.39 381.60,245.75C382.77,246.11 385.96,245.80 387.19,245.21ZM484.43,244.95C485.82,244.03 486.34,242.65 486.21,240.18C486.05,236.86 484.38,235.52 480.43,235.51C477.24,235.50 477.13,235.63 476.91,240.02C476.63,245.64 476.76,245.83 480.77,245.70C483.15,245.63 483.52,245.55 484.43,244.95ZM618.18,245.04C620.14,244.04 621.05,241.82 620.50,239.37C619.86,236.53 618.67,235.66 615.23,235.54C611.71,235.42 611.75,235.35 611.75,240.51C611.75,244.49 611.75,244.53 612.40,245.17C613.01,245.79 613.14,245.81 615.10,245.69C616.48,245.60 617.48,245.39 618.18,245.04ZM419.95,242.58C422.38,240.78 422.38,237.15 419.95,235.83C419.34,235.50 418.55,235.38 416.92,235.38C413.91,235.37 413.75,235.57 413.75,239.17C413.75,242.97 414.05,243.31 417.32,243.16C418.79,243.10 419.44,242.96 419.95,242.58ZM320.76,242.44C323.30,241.16 323.45,237.30 321.02,235.90C319.67,235.12 316.00,235.00 315.28,235.72C314.50,236.50 314.48,241.73 315.25,242.50C316.00,243.25 319.22,243.21 320.76,242.44ZM82.49,231.50C84.72,230.37 86.20,227.14 85.92,224.07C85.71,221.83 83.76,216.37 78.30,202.75C76.79,198.97 75.19,194.82 74.76,193.52C74.32,192.23 73.62,190.32 73.21,189.27C72.53,187.57 71.19,183.78 67.68,173.62C63.91,162.72 59.77,149.56 58.12,143.25C57.52,140.98 56.46,136.93 55.76,134.25C55.05,131.57 53.92,126.84 53.25,123.75C52.57,120.66 51.73,116.89 51.37,115.38C49.62,107.93 49.60,107.81 47.15,94.00C45.59,85.23 43.81,72.49 42.39,60.00C41.48,51.98 41.22,48.93 40.38,37.00C39.67,26.86 38.96,23.09 37.00,19.12C34.77,14.58 32.30,11.94 28.30,9.81C22.69,6.82 17.26,7.46 13.11,11.61C10.63,14.09 9.37,17.01 8.61,22.00C8.01,26.00 8.23,30.82 9.63,44.25C10.75,54.96 10.93,56.28 12.86,67.62C16.45,88.78 23.56,116.45 29.67,133.12C30.42,135.19 31.81,139.07 32.75,141.75C35.51,149.65 38.31,157.04 40.13,161.25C40.46,162.01 41.68,164.93 42.84,167.75C45.32,173.76 47.46,178.70 48.33,180.41C48.67,181.08 49.47,182.92 50.12,184.50C50.77,186.08 51.96,188.72 52.76,190.38C53.56,192.03 55.38,195.79 56.80,198.75C65.69,217.22 72.70,228.88 76.26,231.13C78.18,232.34 80.57,232.48 82.49,231.50ZM178.96,231.24C176.10,230.76 174.61,227.58 175.61,224.12C176.32,221.68 177.51,218.82 183.29,205.62C183.71,204.66 184.48,202.81 185.00,201.50C185.52,200.19 187.57,195.07 189.55,190.12C198.42,168.02 205.45,147.92 209.71,132.50C210.26,130.51 211.33,126.68 212.09,124.00C213.66,118.46 217.29,103.85 218.60,97.88C221.42,84.95 224.83,65.39 226.25,54.00C226.53,51.73 227.04,47.68 227.38,45.00C227.72,42.32 228.17,38.55 228.38,36.62C229.41,27.21 229.92,24.89 231.76,21.24C235.20,14.38 243.49,9.86 249.40,11.62C255.43,13.41 257.62,20.21 256.37,33.21C255.99,37.19 255.91,37.86 254.87,45.95C253.42,57.18 250.90,71.22 248.75,80.00C248.10,82.68 246.97,87.35 246.26,90.38C244.21,98.96 243.05,102.92 239.17,114.50C235.61,125.13 234.48,128.27 232.42,133.38C225.38,150.77 223.62,155.04 222.26,158.00C218.79,165.52 217.88,167.54 216.29,171.12C213.80,176.74 202.60,199.09 200.11,203.38C198.92,205.44 196.68,209.43 195.13,212.25C189.27,222.91 187.49,225.67 184.39,228.95C182.57,230.88 180.92,231.57 178.96,231.24ZM78.36,230.11C75.25,228.58 71.29,222.56 63.45,207.50C59.72,200.32 54.25,189.09 54.25,188.60C54.25,188.52 53.39,186.69 52.34,184.54C51.29,182.39 50.16,179.89 49.82,179.00C49.49,178.11 48.72,176.25 48.12,174.88C47.52,173.50 46.17,170.29 45.12,167.75C38.98,152.86 37.72,149.50 31.36,131.12C27.63,120.37 24.79,110.82 22.00,99.62C21.31,96.88 20.46,93.50 20.12,92.12C18.09,84.10 14.14,62.74 13.00,53.62C10.79,35.98 10.26,24.26 11.48,20.04C14.21,10.62 22.24,8.46 30.32,14.98C33.36,17.43 35.10,20.21 36.61,25.00C37.35,27.34 37.31,26.89 39.03,48.12C39.17,49.91 39.57,53.79 39.90,56.75C40.24,59.71 40.74,64.15 41.01,66.62C41.28,69.10 41.73,72.64 42.01,74.50C42.29,76.36 42.91,80.52 43.38,83.75C43.86,86.98 44.64,91.82 45.12,94.50C45.61,97.18 46.29,101.05 46.64,103.09C46.99,105.14 47.60,108.17 48.00,109.84C48.39,111.51 48.84,113.61 49.00,114.50C50.31,122.09 57.66,150.00 61.12,160.50C61.86,162.77 62.86,165.81 63.34,167.25C64.15,169.71 66.37,176.14 70.45,187.88C71.40,190.62 72.64,193.94 73.19,195.25C73.75,196.56 74.60,198.75 75.08,200.12C75.56,201.50 76.71,204.48 77.64,206.75C78.56,209.02 79.59,211.59 79.91,212.46C80.24,213.33 80.94,215.07 81.48,216.33C84.23,222.80 84.81,226.38 83.44,228.45C82.25,230.25 80.07,230.96 78.36,230.11ZM433.78,218.05C433.21,217.56 428.98,210.75 424.13,202.50C422.31,199.41 419.22,194.18 417.26,190.88C415.30,187.57 412.51,182.79 411.06,180.25C409.61,177.71 408.00,174.95 407.49,174.12C406.55,172.62 403.06,166.66 401.49,163.88C401.03,163.05 400.17,161.63 399.58,160.72C398.99,159.80 396.98,156.20 395.10,152.72C393.22,149.23 390.70,144.69 389.51,142.62C388.31,140.56 386.79,137.86 386.13,136.62C381.22,127.38 380.46,126.30 379.87,127.69C379.30,128.99 378.94,182.05 379.47,185.12C380.03,188.30 380.91,189.31 383.47,189.64C384.30,189.75 385.06,190.04 385.47,190.39L386.12,190.96L386.21,196.28C386.30,202.12 386.21,203.04 385.49,203.76C385.02,204.23 384.54,204.25 371.89,204.25L358.79,204.25L358.26,203.58C357.74,202.92 357.73,202.70 357.80,196.83C357.89,189.84 357.80,190.10 360.23,189.75C362.00,189.50 362.92,189.00 363.26,188.10C363.40,187.74 363.50,183.84 363.50,179.18C363.50,174.62 363.61,164.25 363.74,156.13C364.03,139.14 364.51,105.91 364.56,100.34L364.59,96.55L363.58,94.84C362.66,93.27 359.24,87.74 356.00,82.57C354.09,79.53 353.97,76.74 355.71,76.01C356.19,75.82 360.10,75.76 368.80,75.81L381.21,75.88L381.88,76.50C382.24,76.84 382.95,77.86 383.44,78.75C383.93,79.64 385.48,82.40 386.89,84.88C388.30,87.35 390.80,91.96 392.45,95.12C394.10,98.29 396.14,102.11 396.98,103.62C397.82,105.14 399.23,107.79 400.10,109.51C400.98,111.23 402.04,113.23 402.46,113.94C402.88,114.65 404.99,118.52 407.14,122.55C409.30,126.58 411.15,129.99 411.26,130.12C411.37,130.26 413.27,133.75 415.50,137.88C420.33,146.85 420.98,147.68 421.35,145.31C421.84,142.20 422.54,104.52 422.25,97.12C422.02,91.16 421.68,90.41 419.06,90.10C415.99,89.73 415.91,89.52 416.15,82.58C416.32,77.61 416.35,77.38 416.91,76.82L417.49,76.24L430.49,76.31C443.36,76.37 443.49,76.38 444.02,76.91C444.53,77.42 444.55,77.64 444.52,82.97C444.50,86.42 444.38,88.74 444.21,89.12C443.88,89.84 442.84,90.25 441.35,90.25C440.58,90.25 440.08,90.42 439.58,90.85L438.88,91.45L438.71,96.91C438.35,108.04 437.73,126.84 437.49,133.76C437.36,137.68 437.13,146.23 436.99,152.76C436.85,159.29 436.63,168.62 436.49,173.50C436.35,178.38 436.13,186.99 435.99,192.62C435.54,210.91 435.32,217.37 435.14,217.79C434.87,218.42 434.33,218.52 433.78,218.05ZM186.63,217.64C188.77,216.74 187.98,213.75 185.61,213.75C183.15,213.75 183.22,217.43 185.70,217.98C185.73,217.99 186.16,217.84 186.63,217.64ZM75.94,216.35C76.73,215.46 76.67,214.38 75.77,213.48C74.77,212.48 73.76,212.50 72.90,213.52C71.00,215.77 73.98,218.54 75.94,216.35ZM246.11,203.89L245.50,203.27L245.50,197.28C245.50,190.16 245.49,190.19 248.16,189.77C249.01,189.64 249.93,189.39 250.21,189.22C251.21,188.59 252.20,186.24 256.01,175.38C257.22,171.94 258.55,168.22 258.97,167.12C261.18,161.37 263.52,155.04 265.25,150.12C268.34,141.33 271.80,131.59 274.13,125.12C276.23,119.29 278.57,112.60 281.91,102.88C282.80,100.26 284.08,96.66 284.75,94.88C285.41,93.09 286.69,89.43 287.58,86.75C289.79,80.13 291.16,76.66 291.78,76.10C292.26,75.67 292.84,75.62 298.37,75.55C304.92,75.46 305.84,75.57 306.55,76.52C306.80,76.86 308.02,80.11 309.26,83.75C310.50,87.40 312.91,94.48 314.61,99.50C316.32,104.52 318.69,111.38 319.87,114.75C321.06,118.12 322.42,122.00 322.89,123.38C323.36,124.75 324.94,129.31 326.40,133.50C327.85,137.69 330.04,144.05 331.26,147.62C334.10,155.99 335.71,160.51 336.94,163.62C337.49,165.00 338.67,168.32 339.58,171.00C341.86,177.78 345.40,187.40 345.84,188.02C346.42,188.86 347.09,189.22 348.77,189.61C351.45,190.24 351.38,190.02 351.38,197.12C351.38,203.15 351.37,203.24 350.81,203.81L350.24,204.38L331.79,204.46C310.82,204.56 311.76,204.64 311.24,202.71C310.84,201.26 311.03,191.61 311.46,190.81C311.63,190.50 312.50,189.92 313.39,189.51C314.84,188.85 315.07,188.65 315.54,187.59C316.32,185.82 316.09,181.41 315.02,177.62C313.57,172.54 312.76,170.34 312.10,169.72L311.46,169.12L294.89,169.12C276.61,169.12 277.37,169.06 276.67,170.72C274.58,175.66 273.45,182.92 274.25,186.25C274.67,188.02 275.71,189.15 277.34,189.63C279.79,190.35 279.75,190.23 279.75,197.37L279.75,203.27L279.14,203.89L278.52,204.50L262.63,204.50L246.73,204.50L246.11,203.89ZM179.44,202.51C180.47,200.47 180.58,200.77 175.64,192.38C172.78,187.51 168.98,179.59 167.55,175.50C166.09,171.34 164.25,166.79 163.65,165.87C162.66,164.37 161.25,165.59 161.25,167.93C161.27,171.62 164.55,180.09 168.19,185.82C168.60,186.47 169.02,187.54 169.12,188.19C169.22,188.89 169.90,190.54 170.76,192.20C172.29,195.11 177.34,203.23 177.84,203.56C178.40,203.93 178.88,203.61 179.44,202.51ZM471.35,202.97C470.91,202.48 470.88,202.03 470.93,196.41C470.96,193.09 471.05,190.11 471.13,189.80C471.29,189.11 472.58,188.50 473.86,188.50C475.07,188.50 475.97,188.03 476.46,187.14C476.83,186.45 476.89,184.41 477.03,166.25C477.23,141.47 477.66,113.84 477.99,105.00C478.39,94.35 478.35,92.60 477.72,91.97C476.88,91.13 472.24,91.36 470.07,92.35C466.24,94.10 464.55,97.39 463.13,105.86C462.74,108.19 462.36,109.75 462.12,109.99C461.80,110.31 460.84,110.39 456.68,110.45C450.91,110.54 450.15,110.45 449.62,109.65C449.21,109.03 449.32,102.31 450.02,85.62C450.32,78.27 450.48,77.17 451.32,76.70C451.90,76.37 526.54,76.32 527.56,76.64C527.82,76.73 528.13,77.07 528.26,77.41C528.40,77.78 528.50,84.48 528.50,93.65L528.50,109.27L527.89,109.89C527.27,110.50 527.26,110.50 522.02,110.50C516.67,110.50 515.64,110.35 515.39,109.52C515.32,109.30 515.08,107.83 514.87,106.25C513.31,94.97 510.41,91.53 502.38,91.47C499.16,91.45 499.40,90.25 499.59,105.37C499.68,112.37 499.83,133.57 499.92,152.47L500.08,186.84L500.74,187.57C501.30,188.19 501.65,188.33 503.08,188.48C505.95,188.78 505.88,188.57 505.88,196.15L505.88,202.54L505.28,203.02C504.72,203.48 504.07,203.50 488.26,203.50C471.84,203.50 471.83,203.50 471.35,202.97ZM533.51,202.70C533.02,202.18 533.00,201.85 533.00,195.83C533.00,188.22 532.85,188.59 536.09,188.15C537.15,188.01 537.94,187.44 538.27,186.56C538.61,185.68 538.60,92.66 538.27,92.03C538.00,91.53 537.03,91.16 535.19,90.87C534.64,90.79 534.15,90.53 534.00,90.26C533.85,89.97 533.75,87.31 533.75,83.64C533.75,77.83 533.78,77.47 534.25,77.00C534.75,76.50 535.08,76.50 568.35,76.50C601.05,76.50 601.96,76.51 602.53,76.98L603.12,77.46L603.19,93.31C603.26,109.08 603.26,109.17 602.74,109.83L602.21,110.50L596.99,110.50C593.65,110.50 591.55,110.40 591.15,110.22C590.32,109.84 590.11,109.18 589.63,105.50C588.60,97.73 586.81,94.03 583.51,92.86C582.00,92.32 576.78,92.03 568.31,92.01C561.82,92.00 561.48,92.02 561.00,92.50C560.51,92.99 560.50,93.33 560.50,109.50C560.50,125.97 560.50,126.00 561.03,126.53C561.53,127.03 561.74,127.05 565.47,126.94C572.01,126.74 573.60,125.60 574.10,120.71C574.39,117.97 574.30,118.00 581.26,118.00C587.66,118.00 587.59,117.97 587.89,120.40C588.15,122.50 587.75,157.53 587.46,158.07C587.33,158.32 586.94,158.63 586.59,158.76C585.75,159.08 576.86,159.06 575.69,158.74C574.46,158.39 574.25,157.93 574.25,155.45C574.24,146.56 572.44,144.45 564.82,144.40C561.81,144.38 561.47,144.42 561.00,144.89C560.50,145.39 560.49,145.61 560.43,165.64C560.40,176.77 560.46,186.12 560.57,186.41C560.97,187.51 561.74,187.58 570.45,187.43C581.23,187.24 583.26,186.80 585.91,184.08C588.39,181.53 589.68,177.49 590.38,170.20C590.48,169.09 590.71,168.30 591.04,167.88L591.54,167.25L597.46,167.25C600.71,167.26 603.50,167.34 603.65,167.44C604.47,167.99 604.50,168.69 604.50,185.48C604.50,201.92 604.49,202.26 604.00,202.75C603.50,203.25 603.17,203.25 568.76,203.25L534.02,203.25L533.51,202.70ZM613.51,202.76C613.02,202.27 613.00,201.97 613.00,195.86L613.00,189.48L613.61,188.86C614.08,188.40 614.49,188.25 615.33,188.25C615.93,188.25 616.78,188.13 617.22,187.97C618.91,187.38 618.78,191.05 618.91,139.83C619.00,105.55 618.96,93.25 618.74,92.61C618.38,91.52 617.88,91.25 616.16,91.25C613.03,91.25 612.95,91.06 613.05,83.44C613.12,77.96 613.16,77.51 613.62,77.00L614.12,76.44L636.62,76.57C660.93,76.71 660.61,76.69 666.28,78.13C673.40,79.94 677.48,82.03 683.09,86.75C692.17,94.38 697.87,107.45 700.04,125.62C700.56,129.94 700.49,145.71 699.94,150.01C698.86,158.44 697.11,165.23 694.15,172.46C691.06,180.01 687.30,185.69 681.97,190.89C675.40,197.28 668.61,200.77 659.08,202.66C657.11,203.05 654.60,203.11 635.45,203.19C614.14,203.27 614.02,203.27 613.51,202.76ZM83.69,199.12C87.94,192.72 90.01,189.09 90.25,187.65C90.41,186.65 90.92,185.51 92.10,183.52C95.32,178.10 97.44,172.78 98.04,168.62C98.49,165.54 97.82,163.64 96.56,164.39C95.80,164.84 94.12,168.60 91.99,174.62C90.37,179.21 84.56,190.43 80.95,195.97C79.58,198.08 79.43,199.14 80.25,200.96C81.02,202.65 81.53,202.38 83.69,199.12ZM655.49,186.30C660.67,184.43 664.27,181.44 667.90,175.99C673.47,167.63 676.49,156.35 677.06,141.83C677.34,134.47 677.14,130.76 676.10,124.00C674.04,110.68 668.78,100.15 661.87,95.53C657.74,92.77 653.86,91.76 647.38,91.76C642.95,91.76 642.75,91.79 642.30,92.64C641.91,93.40 641.89,185.83 642.29,186.58C642.77,187.49 642.97,187.52 647.88,187.43L652.62,187.33L655.49,186.30ZM160.62,162.12C161.18,161.78 162.01,161.50 162.50,161.50C164.04,161.49 164.57,161.03 165.02,159.33C165.24,158.49 165.77,157.24 166.21,156.57C167.49,154.57 167.25,154.26 164.45,154.25C160.92,154.24 159.12,152.11 157.36,145.83C154.98,137.36 151.23,125.86 145.51,109.50C143.70,104.34 141.40,97.71 140.39,94.75C139.38,91.79 138.10,88.08 137.56,86.50C135.87,81.58 135.39,81.10 134.31,83.24C133.54,84.77 133.61,85.77 134.66,88.25C138.81,98.06 144.93,115.55 150.57,133.75C151.94,138.17 154.41,146.99 156.63,155.38C158.71,163.26 158.72,163.29 160.62,162.12ZM100.97,162.06C101.10,161.82 102.28,157.85 103.59,153.25C107.09,140.99 114.07,120.99 118.55,110.38C119.25,108.72 120.30,106.14 120.89,104.62C121.48,103.11 122.71,100.08 123.62,97.88C124.53,95.67 125.82,92.53 126.50,90.88C127.17,89.22 128.36,86.36 129.13,84.50C129.91,82.64 131.71,78.31 133.12,74.88C134.54,71.44 136.21,67.49 136.83,66.10C140.58,57.76 142.50,52.13 142.50,49.53C142.50,47.88 141.58,45.82 140.39,44.82C139.43,44.01 139.30,44.39 139.86,46.28C140.38,48.03 140.35,50.54 139.79,52.38C139.53,53.20 137.69,57.98 135.68,63.00C133.68,68.02 131.54,73.42 130.93,75.00C130.31,76.58 128.60,80.80 127.12,84.38C120.72,99.85 111.57,122.65 109.07,129.38C107.51,133.56 104.41,142.03 103.10,145.69C100.71,152.37 99.84,153.27 95.50,153.50C92.71,153.65 92.58,153.80 93.74,155.66C94.19,156.38 94.61,157.50 94.75,158.35C95.16,160.90 95.06,160.79 97.30,161.09C97.81,161.16 98.65,161.50 99.17,161.86C100.28,162.61 100.65,162.66 100.97,162.06ZM168.37,150.71C169.68,150.37 177.53,147.27 177.97,146.91C179.34,145.81 174.58,123.09 170.00,108.88C169.46,107.22 168.57,104.36 168.00,102.50C165.15,93.11 158.21,75.15 153.52,65.05C152.71,63.30 151.13,59.85 150.00,57.38C148.87,54.90 147.79,52.71 147.60,52.50C146.94,51.82 146.43,52.58 145.23,56.02C144.59,57.86 143.10,61.70 141.91,64.54C140.52,67.86 139.75,70.04 139.75,70.63C139.75,71.53 141.63,76.53 142.93,79.10C143.28,79.80 144.13,81.78 144.81,83.50C152.32,102.41 157.32,120.05 160.39,138.50C160.59,139.74 160.68,141.25 160.59,142.14C160.35,144.61 161.65,149.16 162.95,150.33C163.96,151.24 165.77,151.37 168.37,150.71ZM96.42,150.01C98.38,149.13 99.97,145.55 100.11,141.75C100.17,140.14 100.42,138.89 101.13,136.62C102.27,132.99 102.40,132.38 102.73,128.90C102.94,126.78 103.25,125.40 104.14,122.78C104.78,120.91 105.45,118.47 105.65,117.35C106.59,111.96 113.67,92.88 117.74,84.75C119.85,80.54 121.07,78.48 122.75,76.25C124.74,73.62 125.27,72.62 126.88,68.50C128.57,64.19 132.13,56.61 132.83,55.81C133.11,55.50 133.49,55.25 133.68,55.25C135.66,55.25 137.75,50.39 137.15,47.19C137.07,46.72 136.59,45.67 136.10,44.85C135.25,43.44 135.22,43.33 135.53,42.40C135.84,41.47 135.83,41.41 135.14,40.87C133.25,39.36 127.54,37.82 124.93,38.11C121.99,38.45 121.68,38.69 120.03,41.97C119.23,43.57 117.72,46.35 116.69,48.15C112.43,55.54 104.17,72.56 100.93,80.63C100.04,82.84 99.06,85.14 98.75,85.76C98.43,86.37 97.81,87.94 97.36,89.25C96.91,90.56 95.96,93.20 95.25,95.12C93.14,100.82 88.62,114.56 87.38,119.00C84.37,129.78 81.50,142.30 81.50,144.61C81.50,145.56 82.47,146.14 87.12,148.00C93.73,150.63 94.63,150.83 96.42,150.01ZM304.59,150.01C305.73,149.58 305.65,149.10 303.25,142.25C302.46,139.98 300.43,133.96 298.75,128.88C295.95,120.39 295.30,118.75 294.72,118.75C294.23,118.75 293.54,120.46 291.00,127.94C289.52,132.30 287.34,138.71 286.15,142.17C284.97,145.63 284.00,148.68 284.00,148.95C284.00,149.50 284.39,149.89 285.12,150.07C286.07,150.30 303.96,150.25 304.59,150.01ZM281.12,55.85C278.51,55.25 275.12,54.47 273.59,54.11C268.85,53.02 268.95,52.23 274.06,50.64C279.35,49.00 294.22,45.13 302.50,43.23C318.35,39.59 338.82,35.96 355.88,33.75C359.36,33.30 361.26,33.09 370.62,32.12C372.55,31.92 375.14,31.65 376.38,31.51C378.93,31.24 389.39,30.41 395.38,30.01C417.80,28.52 418.83,28.48 444.12,27.75C455.19,27.43 477.29,27.55 485.62,27.98C488.38,28.12 493.55,28.36 497.12,28.51C508.34,28.97 531.43,30.89 539.28,32.00C540.26,32.14 543.83,32.59 547.22,32.99C550.60,33.40 555.96,34.13 559.12,34.62C562.29,35.11 567.46,35.91 570.62,36.39C586.98,38.90 618.09,46.00 632.52,50.52C638.71,52.46 638.31,52.83 627.38,55.26C624.76,55.84 622.06,56.42 621.38,56.56C620.21,56.79 619.41,56.63 609.88,54.26C598.52,51.45 592.68,50.12 587.25,49.12C585.26,48.75 582.70,48.24 581.56,47.97C576.49,46.77 559.33,44.15 545.88,42.52C535.24,41.23 531.96,40.91 519.38,39.89C503.27,38.59 492.41,38.03 476.75,37.70C462.82,37.40 438.57,37.67 426.00,38.25C423.32,38.37 418.26,38.59 414.76,38.74C411.26,38.88 406.87,39.11 405.01,39.24C403.15,39.37 399.77,39.60 397.50,39.75C392.97,40.04 390.31,40.26 382.25,41.00C379.29,41.28 375.41,41.61 373.62,41.75C371.84,41.89 369.48,42.11 368.38,42.24C354.89,43.84 341.39,45.76 332.10,47.40C328.54,48.02 323.77,48.86 321.50,49.26C315.49,50.30 310.65,51.33 303.88,53.00C300.57,53.82 296.81,54.72 295.52,55.00C294.22,55.29 291.97,55.85 290.52,56.26C287.17,57.19 286.85,57.18 281.12,55.85ZM25.20,29.90C26.76,29.09 27.54,26.17 26.49,25.05C25.73,24.23 25.50,24.38 25.50,25.70C25.50,26.63 25.31,27.20 24.64,28.26C24.02,29.25 23.86,29.70 24.05,29.93C24.37,30.33 24.38,30.33 25.20,29.90ZM245.17,29.44C247.15,28.08 247.31,25.61 245.53,23.95C243.88,22.40 241.72,22.92 240.73,25.10C240.13,26.42 240.13,27.04 240.75,28.25C241.63,29.98 243.60,30.51 245.17,29.44ZM22.99,29.26C24.11,28.14 24.68,25.12 23.94,24.21C23.38,23.52 22.41,23.00 21.68,23.00C20.19,23.00 18.74,25.43 19.10,27.33C19.45,29.20 21.86,30.39 22.99,29.26Z"/></symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="loader" aria-hidden="true">
+  <svg class="loader__logo"><use href="#logo"/></svg>
+  <div class="loader__bar"><i></i></div>
+</div>
+
+<header class="bar">
+  <a href="#top" class="bar__logo" aria-label="WANTED Barbershop, начало"><svg viewBox="0 0 707 273"><use href="#logo"/></svg></a>
+  <div class="bar__right">
+    <nav class="nav glass" aria-label="Меню">
+      <a href="#about">За нас</a><a href="#barber">Бръснарят</a><a href="#products">Продукти</a><a href="#visit">Контакти</a>
+    </nav>
+    <button class="icon-btn glass sound" type="button" aria-label="Звук" aria-pressed="false">
+      <svg class="off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      <svg class="on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/></svg>
+    </button>
+    <button class="icon-btn glass acct" type="button" aria-label="Вход" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span class="acct__ini"></span>
+    </button>
+    <a class="pill glass bar__book magnet" href="#book" aria-label="Запази час">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><span>Запази час</span>
+    </a>
+    <button class="icon-btn glass menu-btn" type="button" aria-label="Меню" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="sheet" aria-hidden="true">
+  <button class="icon-btn glass sheet__close" type="button" aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a href="#top">Начало</a><a href="#about">За нас</a><a href="#barber">Бръснарят</a><a href="#products">Продукти</a><a href="#book">Запази час</a><a href="#visit">Контакти</a>
+  <div class="sheet__foot">
+    <button class="pill glass sheet__acct" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span>Вход</span></button>
+    <button class="pill glass sheet__sound" type="button"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg><span>Звук</span></button>
+  </div>
+</div>
+
+
+<div class="modal" role="dialog" aria-modal="true" aria-label="Акаунт">
+  <div class="modal__bg"></div>
+  <div class="modal__card">
+    <button class="icon-btn modal__x" type="button" aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+    <div class="view" data-view="login">
+      <h3>Вход</h3>
+      <p class="lead">По желание. Час можеш да запазиш и без акаунт, но така данните ти са попълнени и виждаш часовете си.</p>
+      <form class="vform" data-form="login" novalidate>
+        <div class="field"><input name="email" type="email" placeholder="Имейл" autocomplete="email" required aria-label="Имейл"></div>
+        <div class="field"><input name="password" type="password" placeholder="Парола" autocomplete="current-password" required aria-label="Парола"></div>
+        <p class="err" aria-live="polite"></p>
+        <button class="pill pill--solid" type="submit">Влез</button>
+      </form>
+      <div class="g-wrap"><div class="or cap">или</div><button class="pill glass btn-google" type="button" style="width:100%;justify-content:center;height:52px"><svg viewBox="0 0 24 24"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3zM12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22zM6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14zM12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9z"/></svg>Продължи с Google</button></div>
+      <div class="newacc">
+        <p><b>Нямаш акаунт?</b> С него събираш печати и не пишеш данните си всеки път.</p>
+        <button class="pill glass" type="button" data-go="signup">Създай акаунт</button>
+      </div>
+      <p class="demo-hint">Демо: акаунтите се пазят само в този браузър. Админ за проба: <b>admin@wanted.bg</b> / <b>wanted15</b> · Клиент с карта: <b>client@wanted.bg</b> / <b>wanted15</b></p>
+    </div>
+
+    <div class="view" data-view="signup">
+      <h3>Регистрация</h3>
+      <p class="lead signup__lead">Отнема 20 секунди.</p>
+      <form class="vform" data-form="signup" novalidate>
+        <div class="field"><input name="name" type="text" placeholder="Име" autocomplete="name" required minlength="2" aria-label="Име"></div>
+        <div class="field"><input name="phone" type="tel" placeholder="Телефон" autocomplete="tel" required aria-label="Телефон"></div>
+        <div class="field"><input name="email" type="email" placeholder="Имейл" autocomplete="email" required aria-label="Имейл"></div>
+        <div class="field"><input name="password" type="password" placeholder="Парола (поне 6 знака)" autocomplete="new-password" required minlength="6" aria-label="Парола"></div>
+        <label class="tick"><input type="checkbox" name="news"><span></span>Искам новини и оферти от WANTED. Най-много веднъж месечно.</label>
+        <p class="err" aria-live="polite"></p>
+        <button class="pill pill--solid" type="submit">Създай акаунт</button>
+      </form>
+      <p class="swap">Имаш акаунт? <button type="button" data-go="login">Вход</button></p>
+    </div>
+
+    <div class="view" data-view="account">
+      <h3 class="acct__hi">Здрасти</h3>
+      <p class="lead acct__mail"></p>
+      <div class="card" aria-live="polite">
+        <div class="card__head"><span class="cap">Карта</span><span class="card__n cap"></span></div>
+        <div class="card__dots"></div>
+        <p class="card__next"></p>
+      </div>
+      <span class="cap" style="color:var(--mute)">Моите часове</span>
+      <ul class="mine"></ul>
+      <div class="invite">
+        <div class="invite__txt"><b>Доведи приятел</b><span>Когато дойде за първи път, двамата получавате по печат.</span></div>
+        <button class="chip invite__btn" type="button">Сподели линка</button>
+      </div>
+      <div class="notif">
+        <span class="cap" style="color:var(--mute)">Известия</span>
+        <div class="field"><input class="notif__phone" type="tel" placeholder="Телефон за SMS / Viber" autocomplete="tel" aria-label="Телефон"></div>
+        <label class="sw"><span><b>Напомняне за подстригване</b><small>Едно съобщение, когато му стане време.</small></span><input type="checkbox" data-n="remind"><i></i></label>
+        <label class="sw"><span><b>Новини и оферти</b><small>Най-много веднъж месечно.</small></span><input type="checkbox" data-n="news"><i></i></label>
+        <p class="notif__ok" aria-live="polite"></p>
+      </div>
+      <div class="acct-actions">
+        <button class="pill pill--solid acct__admin" type="button">Админ панел</button>
+        <a class="pill glass" href="#book" data-close>Запази нов час</a>
+        <button class="pill glass acct__out" type="button">Изход</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="admin" aria-label="Админ панел" aria-hidden="true">
+  <div class="admin__top">
+    <h3><svg viewBox="0 0 707 273" aria-hidden="true"><use href="#logo"/></svg>Админ</h3>
+    <div class="atabs glass" role="tablist"><button type="button" role="tab" class="is-on" data-tab="day">Часове</button><button type="button" role="tab" data-tab="rem">Напомняния<i class="atabs__n"></i></button><button type="button" role="tab" data-tab="cli">Клиенти</button></div>
+    <button class="icon-btn glass admin__x" type="button" aria-label="Затвори панела"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="days" role="tablist" aria-label="Дни"></div>
+  <div class="admin__sum cap"><span class="admin__day"></span><span class="admin__count"></span></div>
+  <ul class="admin__list"></ul>
+  <div class="rem">
+    <p class="rem__lead">Клиенти, на които им е време за ново подстригване и още нямат час. Пиши им с едно натискане.</p>
+    <ul class="rem__list"></ul>
+  </div>
+  <div class="cli">
+    <form class="news" novalidate>
+      <span class="cap">Новина до абонираните · <b class="news__n">0</b></span>
+      <textarea name="msg" rows="2" placeholder="Напр. Тази събота работим до 20:00."></textarea>
+      <div class="news__acts"><a class="pill pill--solid news__sms" href="#">SMS до всички</a><button class="pill glass news__copy" type="button">Копирай номерата</button></div>
+      <p class="news__note">Към всяко съобщение се добавя линк, от който клиентът спира известията.</p>
+    </form>
+    <div class="cli__head"><span class="cap">Клиенти с акаунт · <b class="cli__n">0</b></span><input class="cli__q" type="search" placeholder="Търси име или телефон" aria-label="Търси клиент"></div>
+    <ul class="cli__list"></ul>
+  </div>
+</section>
+
+<section class="booktab" id="book" aria-label="Запази час" aria-hidden="true">
+  <div class="booktab__top">
+    <svg class="booktab__logo" viewBox="0 0 707 273" aria-hidden="true"><use href="#logo"/></svg>
+    <button class="pill glass booktab__x" type="button"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Назад</button>
+  </div>
+  <div class="wrap booktab__in">
+    <div class="shead"><h2 class="booktab__h">Запази час</h2><span class="cap">Подстрижка · 15 €</span></div>
+    <div class="book">
+      <div class="book__col pick">
+        <div class="step cap"><b>1</b>Избери ден</div>
+        <div class="cal__head">
+          <div class="cal__month" aria-live="polite"></div>
+          <div class="cal__nav">
+            <button class="icon-btn cal__prev" type="button" aria-label="Предишен месец"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="icon-btn cal__next" type="button" aria-label="Следващ месец"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="cal__grid" role="grid"></div>
+        <p class="book__hours">Пн – Пт 10:00 – 20:00 · Сб 10:00 – 18:00 · Нд почивен</p>
+        <button class="book__card" type="button"><span class="book__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="o"></i></span><span>С акаунт събираш печати. <b>5-ти</b> брада, <b>10-ти</b> подстрижка безплатно.</span></button>
+      </div>
+      <div class="book__col pick">
+        <div class="step cap"><b>2</b>Избери час</div>
+        <div class="slots" aria-live="polite"><p class="slots__empty">Първо избери ден от календара.</p></div>
+        <form class="form" novalidate>
+          <div class="step cap" style="margin:6px 0 4px"><b>3</b>Твоите данни</div>
+          <div class="field"><input name="name" type="text" placeholder="Име" autocomplete="name" required minlength="2" aria-label="Име"></div>
+          <div class="field"><input name="phone" type="tel" placeholder="Телефон" autocomplete="tel" required aria-label="Телефон"></div>
+          <div class="remind" role="radiogroup" aria-label="Напомни ми за следващото подстригване">
+            <span class="remind__l">Напомни ми след</span>
+            <div class="remind__opts">
+              <label><input type="radio" name="remind" value="2" checked><span>2 седм.</span></label>
+              <label><input type="radio" name="remind" value="3"><span>3</span></label>
+              <label><input type="radio" name="remind" value="4"><span>4</span></label>
+              <label><input type="radio" name="remind" value="0"><span>Не</span></label>
+            </div>
+          </div>
+          <div class="sum"><span class="sum__when">Ден и час</span><strong>15 €</strong></div>
+          <button class="pill pill--solid" type="submit" disabled>Запази</button>
+          <p class="form__note" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="done" role="status">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" stroke-opacity=".3"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3>Записан си</h3>
+        <p class="done__txt"></p>
+        <div class="done__acts">
+          <button class="pill pill--solid done__ics" type="button"><svg viewBox="0 0 24 24"><path d="M12 4a5 5 0 0 0-5 5v4l-1.5 3h13L17 13V9a5 5 0 0 0-5-5zM10 19a2 2 0 0 0 4 0"/></svg><span>Напомняне в телефона</span></button>
+          <button class="pill glass done__again" type="button">Нов час</button>
+        </div>
+        <p class="done__card"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="WANTED Barbershop">
+    <div class="media"><img src="media/hero.jpg" alt="Стената с графити „You are WANTED for a sharper look“ в салона"><video class="hero__vid" data-src="media/hero.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="hero__inner">
+      <h1 class="sr">WANTED Barbershop</h1>
+      <svg class="hero__logo" viewBox="0 0 707 273" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="hero__meta cap"><span>Barbershop</span><i></i><span>Връбница 2, София · <a href="tel:+359882599099">0882 599 099</a></span></div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true"></div>
+  </section>
+
+  <section class="manifesto" aria-label="Мото">
+    <span class="cap reveal">WANTED</span>
+    <h2 class="split">You are <em>wanted</em><br><span class="ghost">for a</span> sharper<br>look.</h2>
+  </section>
+
+  <section class="price" aria-label="Цена">
+    <div class="price__row">
+      <div class="price__name reveal">Подстрижка<small>Една цена. Без изненади.</small></div>
+      <div class="price__num reveal" aria-label="15 евро"><span class="count">15</span><sup>€</sup></div>
+    </div>
+    <div class="loyal">
+      <div class="loyal__txt reveal"><span class="cap">Карта с печати</span><p>Всяко подстригване е печат. <b>5-ият</b> е брада, <b>10-ият</b> подстрижка от нас.</p></div>
+      <div class="loyal__dots reveal" aria-hidden="true"></div>
+      <button class="pill glass loyal__btn reveal magnet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/></svg><span>Създай акаунт</span></button>
+    </div>
+  </section>
+
+
+
+  <section class="wrap" id="about" aria-label="За нас">
+    <div class="shead"><h2 class="split">За нас</h2><span class="cap reveal">WANTED Barbershop</span></div>
+    <div class="about__grid">
+      <p class="about__lead reveal">Бръснарница за хора, които искат да изглеждат <b>остро</b>. Без бързане, без излишни приказки. Сядаш, казваш какво искаш, ставаш по-добре.</p>
+      <div>
+        <p class="about__p reveal">Класически техники с бръснач и ножица, модерни форми и чисти преходи. Всяко подстригване свършва с оформяне и стил, за да излезеш готов.</p>
+      </div>
+    </div>
+    <ul class="about__facts">
+      <li class="reveal"><strong>15 €</strong><span class="cap">Подстрижка</span></li>
+      <li class="reveal"><strong>Онлайн</strong><span class="cap">Запазен час</span></li>
+    </ul>
+  </section>
+
+
+  <section class="wrap" id="barber" aria-label="Бръснарят">
+    <div class="shead"><h2 class="split">Бръснарят</h2><span class="cap reveal">Зад стола</span></div>
+    <div class="barber">
+      <div class="barber__txt">
+        <h3 class="barber__name reveal">Давид Велков</h3>
+        <p class="about__p reveal">Обучен в Head Hunters, IORDCUT Academy и на индивидуален курс. Fade, класика и чисти форми.</p>
+      </div>
+        <div class="certs">
+          <span class="cap certs__cap reveal">Сертификати</span>
+          <button class="cert reveal" type="button" data-full="media/cert-1.jpg" aria-label="Виж сертификат Barber Fundamentals"><img src="media/cert-1.jpg" alt="" loading="lazy"><span><b>Barber Fundamentals</b><i>Head Hunters · 2025</i></span></button>
+          <button class="cert reveal" type="button" data-full="media/cert-2.jpg" aria-label="Виж сертификат за индивидуално обучение"><img src="media/cert-2.jpg" alt="" loading="lazy"><span><b>Индивидуално обучение</b><i>Сертификат за обучение</i></span></button>
+          <button class="cert reveal" type="button" data-full="media/cert-3.jpg" aria-label="Виж сертификат Fade and Shape"><img src="media/cert-3.jpg" alt="" loading="lazy"><span><b>Fade &amp; Shape</b><i>IORDCUT Academy · 2026</i></span></button>
+        </div>
+    </div>
+  </section>
+
+  <div class="lb" role="dialog" aria-modal="true" aria-label="Сертификат" aria-hidden="true">
+    <img alt="Сертификат">
+    <button class="icon-btn glass lb__x" type="button" aria-label="Затвори"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+
+  <section class="wrap" id="products" aria-label="Продукти">
+    <div class="shead"><h2 class="split">Продукти</h2><span class="cap reveal">За вкъщи</span></div>
+    <div class="products">
+      <article class="prod reveal"><span class="prod__n cap">01</span><svg class="prod__icon" viewBox="0 0 80 80"><rect x="16" y="22" width="48" height="10" rx="2"/><path d="M19 32v28a6 6 0 0 0 6 6h30a6 6 0 0 0 6-6V32"/><path d="M28 46h24M28 52h16"/></svg><div><h3>Помада</h3><p>Силна фиксация, матов завършек. Държи цял ден.</p><div class="prod__foot"><span class="cap">В салона</span></div></div></article>
+      <article class="prod reveal"><span class="prod__n cap">02</span><svg class="prod__icon" viewBox="0 0 80 80"><path d="M34 8h12v8H34z"/><path d="M36 16v6l-8 8v38a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V30l-8-8v-6"/><path d="M28 44h24M28 58h24"/><path d="M40 50c-2 2-2 4 0 4s2-2 0-4z"/></svg><div><h3>Олио за брада</h3><p>Омекотява, подхранва, без мазен блясък.</p><div class="prod__foot"><span class="cap">В салона</span></div></div></article>
+      <article class="prod reveal"><span class="prod__n cap">03</span><svg class="prod__icon" viewBox="0 0 80 80"><path d="M34 6h14v6H34z"/><path d="M48 8h8l4 4"/><path d="M36 12v6h10v-6"/><path d="M30 24a6 6 0 0 1 6-6h10a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6H36a6 6 0 0 1-6-6z"/><path d="M36 36h10M36 42h10"/></svg><div><h3>Шампоан</h3><p>Дълбоко почистване за всеки тип коса.</p><div class="prod__foot"><span class="cap">В салона</span></div></div></article>
+      <article class="prod reveal"><span class="prod__n cap">04</span><svg class="prod__icon" viewBox="0 0 80 80"><path d="M10 30h60v10H10z"/><path d="M14 40v18M20 40v18M26 40v18M32 40v18M38 40v18M44 40v14M50 40v14M56 40v14M62 40v14M68 40v14"/></svg><div><h3>Гребен</h3><p>Класически, за оформяне всеки ден.</p><div class="prod__foot"><span class="cap">В салона</span></div></div></article>
+    </div>
+  </section>
+
+
+  <section class="visit" id="visit" aria-label="Къде сме">
+    <h2 class="split"><span>Ела</span><span>при нас.</span></h2>
+    <div>
+      <ul class="visit__list">
+        <li class="reveal"><span class="cap">Адрес</span><a href="https://www.google.com/maps/search/?api=1&amp;query=WANTED+Barbershop+%D0%92%D1%80%D1%8A%D0%B1%D0%BD%D0%B8%D1%86%D0%B0+2+%D0%B1%D0%BB.+630+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F" target="_blank" rel="noopener">ж.к. Връбница 2, бл. 630 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li class="reveal"><span class="cap">Телефон</span><a href="tel:+359882599099">0882 599 099 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+        <li class="reveal"><span class="cap">Подстрижка</span><span>15 €</span></li>
+        <li class="reveal"><span class="cap">Instagram</span><a href="https://www.instagram.com/wantedbarbershop/" target="_blank" rel="noopener">@wantedbarbershop <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
+      </ul>
+      <div class="visit__cta reveal">
+        <a class="pill pill--solid magnet" href="#book">Запази час</a>
+        <a class="pill glass magnet" href="https://www.google.com/maps/search/?api=1&amp;query=WANTED+Barbershop+%D0%92%D1%80%D1%8A%D0%B1%D0%BD%D0%B8%D1%86%D0%B0+2+%D0%B1%D0%BB.+630+%D0%A1%D0%BE%D1%84%D0%B8%D1%8F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Карта</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <svg class="foot__logo reveal" viewBox="0 0 707 273" aria-hidden="true"><use href="#logo"/></svg>
+  <div class="foot__row cap"><span>© <span class="yr"></span> WANTED Barbershop</span><span>Връбница 2, София · <a href="tel:+359882599099">0882 599 099</a></span></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="store.js"></script>
+<script>
+(function(){
+  "use strict";
+  var G = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText, L = window.Lenis;
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = matchMedia("(pointer: fine)").matches;
+  var mobile = matchMedia("(max-width: 820px), (pointer: coarse)").matches;
+  document.querySelector(".yr").textContent = new Date().getFullYear();
+
+  if (!G) { document.body.classList.remove("is-loading"); document.querySelector(".loader").remove(); return; }
+  if (ST) G.registerPlugin(ST);
+  if (Split) G.registerPlugin(Split);
+
+  /* ---------- smooth scroll ---------- */
+  var lenis = null;
+  function initScroll(){
+    if (!L || reduced) return;
+    lenis = new L({lerp:.085, smoothWheel:true});
+    lenis.on("scroll", function(){ if (ST) ST.update(); });
+    G.ticker.add(function(t){ lenis.raf(t*1000); });
+    G.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]:not(.sheet a):not([href="#book"])').forEach(function(a){
+      a.addEventListener("click", function(e){ e.preventDefault(); lenis.scrollTo(a.getAttribute("href")==="#top"?0:a.getAttribute("href"), {duration:1.6,force:true}); });
+    });
+  }
+
+  /* ---------- top bar shows its small logo once the hero logo is gone ---------- */
+  function initBar(){
+    var bar = document.querySelector(".bar");
+    function chk(){ bar.classList.toggle("is-scrolled", window.scrollY > window.innerHeight*.6); }
+    window.addEventListener("scroll", chk, {passive:true}); chk();
+  }
+
+  /* ---------- loader: logo wipes in like a razor stroke, then the curtain lifts ---------- */
+  function initLoader(done){
+    var tl = G.timeline({onComplete:done});
+    if (reduced){ tl.set(".loader__logo",{clipPath:"inset(0 0% 0 0)"}).to(".loader",{opacity:0,duration:.4}).set(".loader",{display:"none"}); return tl; }
+    tl.to(".loader__bar i",{scaleX:1,duration:1.3,ease:"power2.inOut"},0)
+      .to(".loader__logo",{clipPath:"inset(0 0% 0 0)",duration:1.4,ease:"power3.inOut"},.15)
+      .to(".loader__logo",{scale:1.04,opacity:0,duration:.9,ease:"power2.in"},"+=.35")
+      .to(".loader__bar",{opacity:0,duration:.4},"<")
+      .to(".loader",{opacity:0,duration:1.1,ease:"power2.inOut"},"-=.35")
+      .set(".loader",{display:"none"});
+    return tl;
+  }
+
+
+  /* ---------- videos: play only when on screen, fade in over the poster ---------- */
+  function initVideos(){
+    if (reduced) return;
+    var vids = document.querySelectorAll("video[data-src]");
+    function start(v){
+      if (!v.src){ v.src = v.getAttribute("data-src"); v.addEventListener("playing", function(){ v.classList.add("is-on"); }, {once:true}); }
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+    }
+    if (!("IntersectionObserver" in window)){ vids.forEach(start); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) start(e.target); else if (e.target.src) e.target.pause(); }); },{rootMargin:"120px 0px"});
+    vids.forEach(function(v){ io.observe(v); });
+    document.addEventListener("visibilitychange", function(){ if (document.hidden) vids.forEach(function(v){ v.pause(); }); });
+  }
+
+  /* ---------- certificate lightbox ---------- */
+  function initCerts(){
+    var lb = document.querySelector(".lb"), img = lb.querySelector("img"), last = null;
+    function open(b){ last = b; img.src = b.getAttribute("data-full"); img.alt = b.getAttribute("aria-label"); lb.classList.add("is-open"); lb.setAttribute("aria-hidden","false"); if (lenis) lenis.stop(); }
+    function close(){ lb.classList.remove("is-open"); lb.setAttribute("aria-hidden","true"); if (lenis) lenis.start(); if (last) last.focus({preventScroll:true}); }
+    document.querySelectorAll(".cert").forEach(function(b){ b.addEventListener("click", function(){ open(b); }); });
+    lb.addEventListener("click", close);
+    document.addEventListener("keydown", function(e){ if (e.key==="Escape" && lb.classList.contains("is-open")) close(); });
+  }
+
+  /* ---------- hero entrance + slow drift on scroll ---------- */
+  function initHero(){
+    var tl = G.timeline();
+    tl.fromTo(".hero .media img, .hero .media video",{scale:1.25},{scale:1.12,duration:2.8,ease:"expo.out"},0)
+      .from(".hero__logo",{y:40,opacity:0,filter:"blur(10px)",duration:1.6,ease:"expo.out",clearProps:"filter"},.25)
+      .from(".hero__meta > *",{y:16,opacity:0,duration:1.1,stagger:.1,ease:"expo.out"},.6)
+      .from(".bar__right > *",{y:-12,opacity:0,duration:1,stagger:.08,ease:"expo.out"},.7)
+      .from(".hero__scroll",{opacity:0,duration:1},1);
+    if (ST && !reduced){
+      G.to(".hero .media",{yPercent:18,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+      G.to(".hero__inner",{yPercent:-30,opacity:0,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"70% top",scrub:true}});
+    }
+  }
+
+  /* ---------- text reveals ---------- */
+  function initReveals(){
+    if (!ST || reduced) return;
+    document.querySelectorAll(".split").forEach(function(el){
+      if (Split){
+        var s = new Split(el,{type:"lines",mask:"lines",linesClass:"line"});
+        G.from(s.lines,{yPercent:110,duration:1.3,stagger:.1,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 82%"}});
+      } else {
+        G.from(el,{y:60,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 82%"}});
+      }
+    });
+    document.querySelectorAll(".reveal").forEach(function(el){
+      G.from(el,{y:40,opacity:0,duration:1.2,ease:"expo.out",clearProps:"transform",scrollTrigger:{trigger:el,start:"top 90%"}});
+    });
+    // price counts up from 0 to 15, once
+    var c = document.querySelector(".count"), o = {v:0};
+    G.to(o,{v:15,duration:1.6,ease:"power3.out",onUpdate:function(){ c.textContent = Math.round(o.v); },
+      scrollTrigger:{trigger:".price",start:"top 75%",once:true}});
+  }
+
+  /* ---------- magnetic buttons ---------- */
+  function initMagnet(){
+    if (!fine || reduced) return;
+    document.querySelectorAll(".magnet").forEach(function(el){
+      var xT = G.quickTo(el,"x",{duration:.8,ease:"elastic.out(1,.4)"}), yT = G.quickTo(el,"y",{duration:.8,ease:"elastic.out(1,.4)"});
+      el.addEventListener("mousemove",function(e){ var r = el.getBoundingClientRect(); xT((e.clientX-r.left-r.width/2)*.25); yT((e.clientY-r.top-r.height/2)*.35); });
+      el.addEventListener("mouseleave",function(){ xT(0); yT(0); });
+    });
+  }
+
+  /* ---------- cursor ---------- */
+  function initCursor(){
+    if (!fine) return;
+    var c = document.querySelector(".cursor");
+    var xT = G.quickTo(c,"x",{duration:.35,ease:"power3"}), yT = G.quickTo(c,"y",{duration:.35,ease:"power3"});
+    window.addEventListener("mousemove",function(e){ c.classList.add("is-on"); xT(e.clientX); yT(e.clientY); },{passive:true});
+    document.querySelectorAll("a,button").forEach(function(el){
+      el.addEventListener("mouseenter",function(){ c.classList.add("is-hover"); });
+      el.addEventListener("mouseleave",function(){ c.classList.remove("is-hover"); });
+    });
+  }
+
+  /* ---------- sound: quiet room tone + a soft razor "shhk" on clicks. Starts only after the first tap on the button ---------- */
+  function initSound(){
+    var btn = document.querySelector(".sound"), ctx = null, master = null, on = false;
+    function noiseBuf(sec){
+      var b = ctx.createBuffer(1, ctx.sampleRate*sec, ctx.sampleRate), d = b.getChannelData(0), last = 0;
+      for (var i=0;i<d.length;i++){ var w = Math.random()*2-1; last = (last + .02*w)/1.02; d[i] = last*3.5; } // brown-ish
+      return b;
+    }
+    function build(){
+      ctx = new (window.AudioContext||window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      var src = ctx.createBufferSource(); src.buffer = noiseBuf(4); src.loop = true;
+      var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 420;
+      var g = ctx.createGain(); g.gain.value = .22;
+      src.connect(lp).connect(g).connect(master); src.start();
+    }
+    function shhk(){
+      if (!on) return;
+      var t = ctx.currentTime, src = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate*.25, ctx.sampleRate), d = b.getChannelData(0);
+      for (var i=0;i<d.length;i++) d[i] = (Math.random()*2-1);
+      src.buffer = b;
+      var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.2;
+      bp.frequency.setValueAtTime(5200,t); bp.frequency.exponentialRampToValueAtTime(2400,t+.18);
+      var g = ctx.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.22);
+      src.connect(bp).connect(g).connect(master); src.start(t); src.stop(t+.25);
+    }
+    btn.addEventListener("click",function(){
+      if (!ctx) build();
+      on = !on; btn.classList.toggle("is-on",on); btn.setAttribute("aria-pressed",on);
+      ctx.resume();
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(on ? .5 : 0, ctx.currentTime, on ? .8 : .25);
+    });
+    document.querySelectorAll(".pill,.visit__list a").forEach(function(el){ el.addEventListener("click", shhk); });
+    document.addEventListener("visibilitychange",function(){ if(ctx) document.hidden ? ctx.suspend() : (on && ctx.resume()); });
+  }
+
+  /* ---------- mobile menu sheet ---------- */
+  function initMenu(){
+    var sheet = document.querySelector(".sheet"), btn = document.querySelector(".menu-btn");
+    function set(open){ sheet.classList.toggle("is-open",open); sheet.setAttribute("aria-hidden",!open); btn.setAttribute("aria-expanded",open);
+      if (lenis) open ? lenis.stop() : lenis.start(); }
+    btn.addEventListener("click",function(){ set(true); });
+    document.querySelector(".sheet__close").addEventListener("click",function(){ set(false); });
+    sheet.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(e){
+      var h = a.getAttribute("href"); set(false);
+      if (h==="#book"){ e.preventDefault(); window.WantedUI.openBook(); return; }
+      if (!lenis) return;  // native jump
+      e.preventDefault();
+      setTimeout(function(){ lenis.scrollTo(h==="#top"?0:h,{duration:1.4,force:true}); }, 60);
+    }); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape") set(false); });
+    sheet.querySelector(".sheet__acct").addEventListener("click",function(){ set(false); window.WantedUI.openAccount && window.WantedUI.openAccount(); });
+    var snd = document.querySelector(".bar .sound"), sl = sheet.querySelector(".sheet__sound span");
+    sheet.querySelector(".sheet__sound").addEventListener("click",function(){ snd.click(); sl.textContent = snd.classList.contains("is-on") ? "Звук: вкл." : "Звук"; });
+    if (window.WantedStore) window.WantedStore.onUser(function(u){ sheet.querySelector(".sheet__acct span").textContent = u ? "Моят акаунт" : "Вход"; });
+  }
+
+  /* ---------- booking tab: its own full-screen view, opened by every "Запази час" link and by #book ---------- */
+  function initBookTab(){
+    var tab = document.querySelector(".booktab"), isOpen = false;
+    function open(push){
+      if (isOpen) return; isOpen = true;
+      tab.classList.add("is-open"); tab.setAttribute("aria-hidden","false"); tab.scrollTop = 0;
+      var bk = tab.querySelector(".book"); if (bk.classList.contains("is-done")) tab.querySelector(".done__again").click();
+      document.dispatchEvent(new CustomEvent("wanted:changed"));
+      if (lenis) lenis.stop(); document.body.style.overflow = "hidden";
+      if (push !== false && location.hash !== "#book") history.pushState(null, "", "#book");
+      var parts = tab.querySelectorAll(".booktab__top, .shead > *, .book");
+      if (G && !reduced){
+        G.killTweensOf(tab);
+        G.fromTo(tab,{clipPath:"inset(100% 0% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:1.05,ease:"power3.inOut"});
+        G.from(parts,{y:50,opacity:0,duration:1.2,stagger:.08,ease:"expo.out",delay:.45,clearProps:"transform,opacity"});
+      } else tab.style.clipPath = "none";
+    }
+    function close(fromPop){
+      if (!isOpen) return; isOpen = false;
+      tab.setAttribute("aria-hidden","true");
+      var done = function(){ tab.classList.remove("is-open"); if (lenis) lenis.start(); document.body.style.overflow = ""; };
+      if (G && !reduced) G.to(tab,{clipPath:"inset(0% 0% 100% 0%)",duration:.9,ease:"power3.inOut",onComplete:done}); else done();
+      if (!fromPop && location.hash === "#book") history.replaceState(null, "", location.pathname + location.search);
+    }
+    window.WantedUI = window.WantedUI || {}; window.WantedUI.openBook = open; window.WantedUI.closeBook = close;
+    document.querySelectorAll('a[href="#book"]:not(.sheet a)').forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); open(); }); });
+    tab.querySelector(".booktab__x").addEventListener("click",function(){ close(); });
+    window.addEventListener("popstate",function(){ if (location.hash === "#book") open(false); else close(true); });
+    window.addEventListener("hashchange",function(){ if (location.hash === "#book") open(false); });
+    document.addEventListener("keydown",function(e){ if (e.key==="Escape" && isOpen && !document.querySelector(".modal.is-open")) close(); });
+    if (location.hash === "#book") setTimeout(function(){ open(false); }, 2800);
+  }
+
+  /* ---------- nav: highlight the section on screen ---------- */
+  function initNavSpy(){
+    var links = document.querySelectorAll(".nav a");
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.toggle("is-active", a.getAttribute("href")==="#"+e.target.id); }); }); },{rootMargin:"-45% 0px -50% 0px"});
+    ["about","barber","products","visit"].forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+  }
+
+  /* ---------- booking calendar (data lives in store.js: demo localStorage or Google Sheet) ---------- */
+  function initBooking(){
+    var S = window.WantedStore; if (!S) return;
+    var CFG = S.config, key = S.key, parse = S.parse;
+    var MONTHS = ["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+    var DOW = ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"];
+    var DOWL = ["неделя","понеделник","вторник","сряда","четвъртък","петък","събота"];
+    var root = document.querySelector(".book"), grid = root.querySelector(".cal__grid"), monthEl = root.querySelector(".cal__month");
+    var slotsEl = root.querySelector(".slots"), form = root.querySelector(".form"), submit = form.querySelector("[type=submit]");
+    var whenEl = root.querySelector(".sum__when"), note = root.querySelector(".form__note");
+    var today = new Date(); today.setHours(0,0,0,0);
+    var last = new Date(today); last.setDate(last.getDate()+CFG.daysAhead);
+    var view = new Date(today.getFullYear(), today.getMonth(), 1), selDay = null, selTime = null, busyMap = {}, sending = false, lastDone = null;
+
+    function open(d){ return !!CFG.hours[d.getDay()] && d>=today && d<=last; }
+    function refreshBusy(){ return S.api.busy(key(today), key(last)).then(function(m){ busyMap = m||{}; }).catch(function(){}); }
+
+    function renderCal(){
+      monthEl.textContent = MONTHS[view.getMonth()]+" "+view.getFullYear();
+      root.querySelector(".cal__prev").disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+      root.querySelector(".cal__next").disabled = new Date(view.getFullYear(), view.getMonth()+1, 1) > last;
+      var html = DOW.map(function(d){ return '<div class="cal__dow cap">'+d+'</div>'; }).join("");
+      var lead = (view.getDay()+6)%7, days = new Date(view.getFullYear(), view.getMonth()+1, 0).getDate();
+      for (var i=0;i<lead;i++) html += '<span class="day is-blank"></span>';
+      for (var dd=1; dd<=days; dd++){
+        var d = new Date(view.getFullYear(), view.getMonth(), dd), k = key(d);
+        html += '<button type="button" class="day'+(+d===+today?' is-today':'')+(selDay===k?' is-sel':'')+'" data-k="'+k+'"'+(open(d)?'':' disabled')+
+          ' aria-label="'+dd+' '+MONTHS[d.getMonth()]+'">'+dd+'</button>';
+      }
+      grid.innerHTML = html;
+    }
+    function renderSlots(){
+      if (!selDay){ slotsEl.innerHTML = '<p class="slots__empty">Първо избери ден от календара.</p>'; return; }
+      var d = parse(selDay), taken = busyMap[selDay]||[], soon = new Date(Date.now()+30*60000), html = "";
+      S.slotsFor(selDay).forEach(function(t){
+        var at = new Date(d); at.setHours(+t.slice(0,2), +t.slice(3), 0, 0);
+        var off = taken.indexOf(t) > -1 || at < soon;
+        html += '<button type="button" class="slot-btn'+(selTime===t?' is-sel':'')+'" data-t="'+t+'"'+(off?' disabled aria-label="'+t+' зает"':'')+'>'+t+'</button>';
+      });
+      slotsEl.innerHTML = html || '<p class="slots__empty">Няма свободни часове този ден.</p>';
+      if (G && !reduced) G.from(slotsEl.children,{y:10,opacity:0,duration:.6,stagger:.015,ease:"expo.out",clearProps:"all"});
+    }
+    function label(){
+      if (!selDay) return "Ден и час";
+      var d = parse(selDay);
+      return DOWL[d.getDay()]+", "+d.getDate()+" "+MONTHS[d.getMonth()].toLowerCase()+(selTime?" · "+selTime:"");
+    }
+    function update(){
+      whenEl.textContent = label();
+      submit.disabled = sending || !(selDay && selTime && form.name.value.trim().length>1 && /[0-9]{6,}/.test(form.phone.value.replace(/\D/g,"")));
+    }
+
+    grid.addEventListener("click",function(e){ var b = e.target.closest(".day"); if(!b||b.disabled) return;
+      selDay = b.getAttribute("data-k"); selTime = null; note.textContent = ""; renderCal(); renderSlots(); update();
+      refreshBusy().then(renderSlots); });
+    slotsEl.addEventListener("click",function(e){ var b = e.target.closest(".slot-btn"); if(!b||b.disabled) return;
+      selTime = b.getAttribute("data-t"); slotsEl.querySelectorAll(".slot-btn").forEach(function(x){ x.classList.toggle("is-sel",x===b); }); update(); });
+    root.querySelector(".cal__prev").addEventListener("click",function(){ view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderCal(); });
+    root.querySelector(".cal__next").addEventListener("click",function(){ view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderCal(); });
+    form.addEventListener("input", update);
+    form.addEventListener("submit",function(e){
+      e.preventDefault(); if (submit.disabled) return;
+      var rv = form.querySelector("[name=remind]:checked"), remind = rv ? +rv.value : 0;
+      var b = {date:selDay, time:selTime, name:form.name.value.trim(), phone:form.phone.value.trim(), src:"сайт", remind:remind};
+      var when = label();
+      sending = true; update(); note.textContent = "Записвам…";
+      S.api.add(b).then(function(r){
+        sending = false;
+        if (!r || !r.ok){ note.textContent = "Този час току-що се зае. Избери друг."; selTime = null; return refreshBusy().then(function(){ renderSlots(); update(); }); }
+        (busyMap[b.date] = busyMap[b.date]||[]).push(b.time);
+        root.querySelector(".done__txt").textContent = b.name+", чакаме те "+when+". Подстрижка, 15 €.";
+        lastDone = {date:b.date, time:b.time, remind:remind};
+        var ib = root.querySelector(".done__ics"); ib.style.display = remind ? "" : "none";
+        if (remind){ var rk = S.parse(addDays(b.date, remind*7)); ib.querySelector("span").textContent = "Напомни ми на "+rk.getDate()+" "+MONTHS[rk.getMonth()].toLowerCase(); }
+        root.querySelector(".done__card").innerHTML = S.user() ? '<span style="color:var(--mute)">Печатът за картата ти се слага след подстригването.</span>'
+          : '<button class="linkish done__login" type="button">Направи акаунт</button> <span style="color:var(--mute)">и събирай печати за безплатно подстригване.</span>';
+        root.classList.add("is-done"); note.textContent = ""; selTime = null; form.reset();
+        var cu = S.user(); if (cu){ form.name.value = cu.name||""; form.phone.value = cu.phone||""; }
+        var tb = document.querySelector(".booktab"); if (tb.scrollTo) tb.scrollTo({top:0,behavior:"smooth"}); else tb.scrollTop = 0;
+      }).catch(function(){ sending = false; update(); note.textContent = "Няма връзка. Опитай пак или звънни на 0882 599 099."; });
+    });
+    root.querySelector(".done__ics").addEventListener("click",function(){ if (lastDone) remindIcs(lastDone.date, lastDone.time, lastDone.remind); });
+    root.querySelector(".done__card").addEventListener("click",function(e){ if (e.target.closest(".done__login") && window.WantedUI) window.WantedUI.openAccount("signup"); });
+    root.querySelector(".book__card").addEventListener("click",function(){ if (window.WantedUI) window.WantedUI.openAccount(S.user() ? "account" : "signup"); });
+    root.querySelector(".done__again").addEventListener("click",function(){
+      root.classList.remove("is-done"); selTime = null; form.reset(); var u = S.user(); if (u){ form.name.value = u.name||""; form.phone.value = u.phone||""; } note.textContent = ""; renderSlots(); update();
+    });
+    S.onUser(function(u){
+      if (u){ form.name.value = u.name||""; form.phone.value = u.phone||""; }
+      update();
+    });
+    document.addEventListener("wanted:changed", function(){ refreshBusy().then(renderSlots); });
+    renderCal(); update(); refreshBusy();
+  }
+
+  /* ---------- account: optional login, "my bookings", entry to the admin panel ---------- */
+  var MONTHS_G = ["януари","февруари","март","април","май","юни","юли","август","септември","октомври","ноември","декември"];
+  var DOWS = ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"];
+  function niceDay(k){ var d = window.WantedStore.parse(k); return DOWS[d.getDay()]+", "+d.getDate()+" "+MONTHS_G[d.getMonth()]; }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  var STAMP = '<svg viewBox="0 0 707 273" aria-hidden="true"><use href="#logo"/></svg>';
+  function addDays(k, n){ var d = window.WantedStore.parse(k); d.setDate(d.getDate()+n); return window.WantedStore.key(d); }
+  function siteUrl(){ return location.origin + location.pathname; }
+  function digits(p){ return String(p||"").replace(/\D/g,""); }
+  function cardDots(n){
+    var C = window.WantedStore.config.card, h = "";
+    for (var i=1;i<=C.size;i++){ var g = C.rewards[i];
+      h += '<span class="stampd'+(i<=n?' is-on':'')+(g?' is-gift':'')+'"'+(g?' data-g="'+(i===C.size?'подстрижка':'брада')+'"':'')+'>'+STAMP+'</span>'; }
+    return h;
+  }
+  function cardNext(n){
+    var C = window.WantedStore.config.card, ks = Object.keys(C.rewards).map(Number).sort(function(a,b){ return a-b; });
+    if (n >= C.size) return "Картата е пълна. <b>Следващото подстригване е безплатно.</b>";
+    var k = ks.filter(function(x){ return x > n; })[0], left = k - n;
+    return (n===0 ? "Всяко подстригване е печат. " : "") + "Още "+left+" до <b>"+C.rewards[k].toLowerCase()+"</b>.";
+  }
+  // a real reminder in the client's own calendar app: no SMS or email service needed
+  function remindIcs(dateKey, time, weeks){
+    var k = addDays(dateKey, weeks*7), d = k.replace(/-/g,""), t = (time||"11:00").replace(":","")+"00";
+    var url = siteUrl()+"#book";
+    var ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//WANTED Barbershop//BG","BEGIN:VEVENT",
+      "UID:"+d+"-"+Date.now()+"@wanted","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+      "DTSTART:"+d+"T"+t,"DURATION:PT15M","SUMMARY:WANTED · време е за подстригване",
+      "DESCRIPTION:Минаха "+weeks+" седмици. Запази час: "+url+" или 0882 599 099","URL:"+url,
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:WANTED · време е за подстригване","TRIGGER:-PT0M","END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"})); a.download = "wanted-napomnyane.ics";
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  var ERR = {"bad-login":"Грешен имейл или парола.","email-used":"Има акаунт с този имейл. Влез.","weak-password":"Паролата е твърде кратка.","no-google":"Google входът тръгва, щом свържем истинските акаунти.","cancelled":""};
+
+  function initAccount(){
+    var S = window.WantedStore; if (!S) return;
+    var modal = document.querySelector(".modal"), btn = document.querySelector(".acct"), ini = btn.querySelector(".acct__ini");
+    var views = modal.querySelectorAll(".view");
+    if (!S.auth.google) modal.querySelector(".g-wrap").style.display = "none";
+    if (!S.demo) modal.querySelector(".demo-hint").remove();
+
+    // invite links look like ?ref=<uid>; remember it until the friend signs up
+    var refM = location.search.match(/[?&]ref=([A-Za-z0-9_-]{3,64})/), invited = false;
+    if (refM){ try { localStorage.setItem("wanted-ref", refM[1]); } catch(e){}
+      invited = true; history.replaceState(null, "", location.pathname + location.hash); }
+    function getRef(){ try { return localStorage.getItem("wanted-ref") || ""; } catch(e){ return ""; } }
+    function clearRef(){ try { localStorage.removeItem("wanted-ref"); } catch(e){} }
+
+    function show(v){ views.forEach(function(x){ x.classList.toggle("is-on", x.getAttribute("data-view")===v); });
+      modal.querySelectorAll(".err").forEach(function(e){ e.textContent = ""; });
+      modal.querySelector(".signup__lead").textContent = getRef() ? "Приятел те покани. След първото ти подстригване и двамата получавате печат на картата." : "Отнема 20 секунди.";
+      if (v==="account"){ renderMine(); renderCard(); renderNotif(); } }
+    function open(v){ show(S.user() ? "account" : (typeof v==="string" ? v : "login")); modal.classList.add("is-open"); if (lenis) lenis.stop();
+      setTimeout(function(){ var f = modal.querySelector(".view.is-on input"); if (f && fine) f.focus(); }, 300); }
+    function close(){ modal.classList.remove("is-open"); if (lenis) lenis.start(); }
+    window.WantedUI = window.WantedUI || {}; window.WantedUI.openAccount = open;
+
+    btn.addEventListener("click", open);
+    modal.querySelector(".modal__bg").addEventListener("click", close);
+    modal.querySelector(".modal__x").addEventListener("click", close);
+    modal.querySelectorAll("[data-close]").forEach(function(a){ a.addEventListener("click", close); });
+    modal.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-go")); }); });
+    document.addEventListener("keydown", function(e){ if (e.key==="Escape" && modal.classList.contains("is-open")) close(); });
+
+    function busy(form, on){ var b = form.querySelector("[type=submit]"); b.disabled = on; }
+    function fail(form, e){ busy(form,false); var m = ERR[e && e.code]; form.querySelector(".err").textContent = m===undefined ? "Нещо се обърка. Опитай пак." : m; }
+    modal.querySelector('[data-form="login"]').addEventListener("submit", function(e){
+      e.preventDefault(); var f = this;
+      if (!f.email.value || !f.password.value){ f.querySelector(".err").textContent = "Попълни имейл и парола."; return; }
+      busy(f,true); S.auth.signIn(f.email.value, f.password.value).then(function(){ busy(f,false); f.reset(); show("account"); }).catch(function(x){ fail(f,x); });
+    });
+    modal.querySelector('[data-form="signup"]').addEventListener("submit", function(e){
+      e.preventDefault(); var f = this;
+      if (f.name.value.trim().length<2 || f.phone.value.replace(/\D/g,"").length<6 || !/.+@.+\..+/.test(f.email.value)){ f.querySelector(".err").textContent = "Попълни име, телефон и имейл."; return; }
+      if (f.password.value.length<6){ f.querySelector(".err").textContent = "Паролата трябва да е поне 6 знака."; return; }
+      busy(f,true); S.auth.signUp({name:f.name.value.trim(), phone:f.phone.value.trim(), email:f.email.value, password:f.password.value, ref:getRef(), news:f.news.checked})
+        .then(function(){ busy(f,false); f.reset(); clearRef(); show("account"); }).catch(function(x){ fail(f,x); });
+    });
+    modal.querySelector(".btn-google").addEventListener("click", function(){
+      S.auth.signInGoogle(getRef()).then(function(){ clearRef(); show("account"); }).catch(function(x){ var f = modal.querySelector('[data-form="login"]'); fail(f,x); });
+    });
+    modal.querySelector(".acct__out").addEventListener("click", function(){ S.auth.signOut().then(function(){ show("login"); }); });
+    modal.querySelector(".acct__admin").addEventListener("click", function(){ close(); window.WantedUI.openAdmin && window.WantedUI.openAdmin(); });
+
+    function renderMine(){
+      var ul = modal.querySelector(".mine");
+      ul.innerHTML = '<li class="mine__empty">Зареждам…</li>';
+      S.api.mine().then(function(l){
+        ul.innerHTML = l.length ? l.map(function(b){ return '<li><div>'+niceDay(b.date)+' · '+b.time+'<small>Подстрижка · 15 €</small></div><button class="chip" type="button" data-cancel="'+esc(b.id)+'">Откажи</button></li>'; }).join("")
+          : '<li class="mine__empty">Нямаш запазени часове.</li>';
+      }).catch(function(){ ul.innerHTML = '<li class="mine__empty">Не успях да заредя часовете.</li>'; });
+    }
+    function renderCard(){
+      var box = modal.querySelector(".card"), u = S.user(); if (!u) return;
+      box.style.display = u.admin ? "none" : ""; modal.querySelector(".invite").style.display = u.admin ? "none" : "";
+      if (u.admin) return;
+      var n0 = box.querySelectorAll(".stampd.is-on").length;
+      S.api.card().then(function(c){
+        var n = c ? c.stamps : 0, size = S.config.card.size;
+        box.querySelector(".card__dots").innerHTML = cardDots(n);
+        box.querySelector(".card__n").textContent = n+" / "+size;
+        box.querySelector(".card__next").innerHTML = cardNext(n) + (c && c.invited ? " Доведе "+c.invited+(c.invited===1?" приятел.":" приятели.") : "");
+        if (G && !reduced && n > n0) G.from([].slice.call(box.querySelectorAll(".stampd.is-on")).slice(n0), {scale:.4,opacity:0,duration:1,stagger:.08,ease:"expo.out",clearProps:"all"});
+      }).catch(function(){ box.querySelector(".card__next").textContent = "Картата ще се появи тук."; });
+    }
+    modal.querySelector(".invite__btn").addEventListener("click", function(){
+      var u = S.user(), b = this; if (!u) return;
+      var link = siteUrl()+"?ref="+encodeURIComponent(u.uid), text = "Ела в WANTED Barbershop, подстрижка 15 €. Запиши се през линка и двамата получаваме печат:";
+      function done(t){ b.textContent = t; setTimeout(function(){ b.textContent = "Сподели линка"; }, 2200); }
+      if (navigator.share && !fine) navigator.share({title:"WANTED Barbershop", text:text, url:link}).catch(function(){});
+      else if (navigator.clipboard) navigator.clipboard.writeText(text+" "+link).then(function(){ done("Копиран"); }, function(){ done(link); });
+      else done(link);
+    });
+    if (invited) setTimeout(function(){ if (!S.user()) open("signup"); }, reduced ? 800 : 4200);
+
+    // notification settings: each one switches on/off on its own, saved at once
+    var nbox = modal.querySelector(".notif"), nok = nbox.querySelector(".notif__ok"), nph = nbox.querySelector(".notif__phone");
+    function saved(t){ nok.textContent = t; clearTimeout(saved.t); saved.t = setTimeout(function(){ nok.textContent = ""; }, 2200); }
+    function renderNotif(){ var u = S.user(); if (!u) return; nbox.style.display = u.admin ? "none" : "";
+      nph.value = u.phone || ""; nbox.querySelectorAll("[data-n]").forEach(function(c){ c.checked = !!(u.notify||{})[c.getAttribute("data-n")]; }); }
+    nbox.addEventListener("change", function(e){
+      var u = S.user(); if (!u) return;
+      if (e.target === nph){ if (digits(nph.value).length < 6) return; S.auth.saveProfile({phone:nph.value.trim()}).then(function(){ saved("Телефонът е запазен"); }); return; }
+      var n = {}; nbox.querySelectorAll("[data-n]").forEach(function(c){ n[c.getAttribute("data-n")] = c.checked; });
+      S.auth.saveProfile({notify:n}).then(function(){ saved(e.target.checked ? "Включено" : "Спряно"); });
+    });
+    // links in our messages end with #notify: open straight to these settings
+    if (location.hash === "#notify") setTimeout(function(){ open(); setTimeout(function(){ nbox.scrollIntoView({block:"center"}); }, 500); }, reduced ? 600 : 3800);
+
+    // home: stamp card teaser
+    var ld = document.querySelector(".loyal__dots"), lb = document.querySelector(".loyal__btn");
+    if (ld){ var C = S.config.card, h = ""; for (var i=1;i<=C.size;i++) h += '<i class="'+(i<=3?'on':'')+(C.rewards[i]?' g':'')+'"></i>'; ld.innerHTML = h; }
+    if (lb) lb.addEventListener("click", function(){ open(S.user() ? "account" : "signup"); });
+
+    modal.querySelector(".mine").addEventListener("click", function(e){
+      var b = e.target.closest("[data-cancel]"); if (!b) return;
+      if (!b.classList.contains("is-warn")){ b.classList.add("is-warn"); b.textContent = "Сигурен ли си?"; return; }
+      S.api.cancel(b.getAttribute("data-cancel")).then(function(){ renderMine(); document.dispatchEvent(new CustomEvent("wanted:changed")); });
+    });
+
+    S.onUser(function(u){
+      btn.classList.toggle("is-in", !!u);
+      btn.setAttribute("aria-label", u ? "Моят акаунт" : "Вход");
+      ini.textContent = u ? (u.name||u.email||"?").trim().split(/\s+/).map(function(w){ return w[0]; }).join("").slice(0,2).toUpperCase() : "";
+      modal.querySelector(".acct__hi").textContent = u ? "Здрасти, "+(u.name||"").split(" ")[0] : "Здрасти";
+      modal.querySelector(".acct__mail").textContent = u ? u.email : "";
+      modal.querySelector(".acct__admin").style.display = u && u.admin ? "" : "none";
+      if (lb) lb.querySelector("span").textContent = u ? "Моята карта" : "Създай акаунт";
+      if (!u && modal.classList.contains("is-open")) show("login");
+    });
+  }
+
+  /* ---------- admin: day strip + every slot of the day; tap a free one to add a phone booking ---------- */
+  function initAdmin(){
+    var S = window.WantedStore; if (!S) return;
+    var panel = document.querySelector(".admin"), days = panel.querySelector(".days"), list = panel.querySelector(".admin__list");
+    var today = new Date(); today.setHours(0,0,0,0);
+    var sel = null, data = [];
+    var SHORT = ["нд","пн","вт","ср","чт","пт","сб"];
+
+    function dayKeys(){ var out = []; for (var i=0;i<21;i++){ var d = new Date(today); d.setDate(d.getDate()+i); out.push(S.key(d)); } return out; }
+    function firstOpen(){ return dayKeys().filter(function(k){ return S.slotsFor(k).length; })[0]; }
+    function renderDays(){
+      var counts = {}; data.forEach(function(b){ counts[b.date] = (counts[b.date]||0)+1; });
+      days.innerHTML = dayKeys().map(function(k){
+        var d = S.parse(k), open = S.slotsFor(k).length > 0;
+        return '<button class="dchip'+(k===sel?' is-sel':'')+'" type="button" role="tab" data-k="'+k+'"'+(open?'':' disabled')+'><span>'+SHORT[d.getDay()]+'</span><b>'+d.getDate()+'</b><i>'+(counts[k]?counts[k]+' ч.':'&nbsp;')+'</i></button>';
+      }).join("");
+    }
+    function renderList(){
+      var booked = {}; data.forEach(function(b){ if (b.date===sel) booked[b.time] = b; });
+      var now = new Date(), n = Object.keys(booked).length, slots = S.slotsFor(sel);
+      panel.querySelector(".admin__day").textContent = niceDay(sel);
+      panel.querySelector(".admin__count").textContent = n+" / "+slots.length+" заети";
+      list.innerHTML = slots.map(function(t){
+        var b = booked[t], at = S.parse(sel); at.setHours(+t.slice(0,2), +t.slice(3), 0, 0);
+        var past = at < now ? " is-past" : "";
+        if (b) return '<li class="arow is-booked'+past+'" data-id="'+esc(b.id)+'"><button class="arow__main" type="button"><span class="arow__t">'+t+'</span><span class="arow__who">'+esc(b.name)+'<small>'+esc(b.phone)+'</small></span><span class="tag">'+esc(b.src||"сайт")+'</span></button>'+
+          '<div class="arow__acts"><a class="chip" href="tel:'+esc(String(b.phone).replace(/[^0-9+]/g,""))+'">Обади се</a><button class="chip" type="button" data-cancel>Откажи часа</button>'+
+          (function(){ var c = clientOf(b), uid = b.uid || (c && c.uid);
+            return uid ? '<span class="acard" data-uid="'+esc(uid)+'">Карта'+(!b.uid?' (по телефон)':'')+' <b>…</b><button class="chip" type="button" data-stamp>+ Печат</button></span>' : ''; })()+'</div></li>';
+        return '<li class="arow is-free'+past+'" data-t="'+t+'"><button class="arow__main" type="button"'+(past?' disabled':'')+'><span class="arow__t">'+t+'</span><span class="arow__who">свободно</span><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>'+
+          '<form class="arow__form" novalidate><input name="name" placeholder="Име" autocomplete="off" aria-label="Име"><input name="phone" type="tel" placeholder="Телефон" autocomplete="off" aria-label="Телефон"><button class="pill pill--solid" type="submit">Запиши</button></form></li>';
+      }).join("") || '<li class="mine__empty">Почивен ден.</li>';
+    }
+    // registered clients, matched to bookings by account or by phone number
+    var clients = [], byUid = {}, byPhone = {};
+    function loadClients(){ return S.api.clients().then(function(l){ clients = l; byUid = {}; byPhone = {};
+      l.forEach(function(c){ byUid[c.uid] = c; var d = digits(c.phone).slice(-9); if (d.length >= 8) byPhone[d] = c; }); }).catch(function(){}); }
+    function clientOf(b){ return (b.uid && byUid[b.uid]) || byPhone[digits(b.phone).slice(-9)] || null; }
+    function load(){
+      var keys = dayKeys();
+      return Promise.all([S.api.list(keys[0], keys[keys.length-1]), loadClients()]).then(function(r){ data = r[0]; renderDays(); renderList(); })
+        .catch(function(){ list.innerHTML = '<li class="mine__empty">Нямаш достъп. Влез като админ.</li>'; });
+    }
+    function open(){
+      var u = S.user(); if (!u || !u.admin) return;
+      sel = sel || firstOpen(); panel.classList.add("is-open"); panel.setAttribute("aria-hidden","false");
+      if (lenis) lenis.stop(); document.body.style.overflow = "hidden"; load(); loadRem();
+    }
+    function close(){ panel.classList.remove("is-open"); panel.setAttribute("aria-hidden","true"); if (lenis) lenis.start(); document.body.style.overflow = ""; }
+    window.WantedUI = window.WantedUI || {}; window.WantedUI.openAdmin = open;
+    panel.querySelector(".admin__x").addEventListener("click", close);
+
+    days.addEventListener("click", function(e){ var b = e.target.closest(".dchip"); if (!b || b.disabled) return; sel = b.getAttribute("data-k"); renderDays(); renderList(); list.scrollTop = 0; });
+    list.addEventListener("click", function(e){
+      var row = e.target.closest(".arow"); if (!row) return;
+      if (e.target.closest(".arow__main")){
+        var was = row.classList.contains("is-edit") || row.classList.contains("is-open");
+        list.querySelectorAll(".arow").forEach(function(r){ r.classList.remove("is-edit","is-open"); });
+        if (!was){ row.classList.add(row.classList.contains("is-free") ? "is-edit" : "is-open"); var i = row.querySelector("input"); if (i) i.focus(); loadCard(row); }
+        return;
+      }
+      var st = e.target.closest("[data-stamp]");
+      if (st){ var ac = st.closest(".acard"), full = st.getAttribute("data-full")==="1";
+        st.disabled = true;
+        S.api.stamp(ac.getAttribute("data-uid"), full ? "reset" : 1).then(function(r){ paintCard(ac, r.stamps, r.bonus); })
+          .catch(function(){ st.disabled = false; st.textContent = "Грешка"; });
+        return;
+      }
+      var c = e.target.closest("[data-cancel]");
+      if (c){
+        if (!c.classList.contains("is-warn")){ c.classList.add("is-warn"); c.textContent = "Сигурен ли си?"; return; }
+        S.api.cancel(row.getAttribute("data-id")).then(function(){ load(); document.dispatchEvent(new CustomEvent("wanted:changed")); });
+      }
+    });
+    list.addEventListener("submit", function(e){
+      e.preventDefault(); var f = e.target, row = f.closest(".arow");
+      var name = f.name.value.trim(), phone = f.phone.value.trim();
+      if (!name){ f.name.focus(); return; }
+      f.querySelector("[type=submit]").disabled = true;
+      S.api.add({date:sel, time:row.getAttribute("data-t"), name:name, phone:phone, src:"телефон", forOther:true}).then(function(r){
+        if (!r.ok){ alertRow(row, "Току-що се зае"); }
+        load(); document.dispatchEvent(new CustomEvent("wanted:changed"));
+      });
+    });
+    function paintCard(ac, n, bonus){
+      var size = S.config.card.size, st = ac.querySelector("[data-stamp]"), g = S.config.card.rewards[n];
+      ac.querySelector("b").textContent = n+"/"+size + (bonus ? " · +"+bonus+" за покана" : "") + (g && n<size ? " · "+g.toLowerCase() : "");
+      st.disabled = false; st.setAttribute("data-full", n>=size ? "1" : "0"); st.textContent = n>=size ? "Подари подстрижката" : "+ Печат";
+    }
+    function loadCard(row){
+      var ac = row.querySelector(".acard"); if (!ac) return;
+      S.api.card(ac.getAttribute("data-uid")).then(function(c){ paintCard(ac, c ? c.stamps : 0, 0); }).catch(function(){ ac.querySelector("b").textContent = "—"; });
+    }
+
+    /* reminders: past clients whose 2/3/4 weeks are up and who haven't booked again */
+    var remList = panel.querySelector(".rem__list"), remBadge = panel.querySelector(".atabs__n");
+    function doneSet(){ try { return JSON.parse(localStorage.getItem("wanted-reminded")) || {}; } catch(e){ return {}; } }
+    function loadRem(){
+      var tk = S.key(today), from = addDays(tk, -16*7), to = addDays(tk, S.config.daysAhead);
+      return Promise.all([S.api.list(from, to), clients.length ? null : loadClients()]).then(function(r){
+        var l = r[0], last = {}, ahead = {}, sent = doneSet();
+        l.forEach(function(b){ var c0 = clientOf(b), who = (c0 && c0.uid) || b.uid || digits(b.phone).slice(-9); if (!who) return;
+          if (b.date >= tk) ahead[who] = true; else if (!last[who] || (last[who].date+last[who].time) < (b.date+b.time)) last[who] = b; });
+        var due = Object.keys(last).filter(function(w){ var b = last[w], wk = b.remind===0 ? 0 : (+b.remind || 3), c = clientOf(b);
+          if (c && !c.notify.remind) return false;
+          return wk && !ahead[w] && !sent[b.id] && digits(b.phone) && addDays(b.date, wk*7) <= tk; }).map(function(w){ return last[w]; })
+          .sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+        remBadge.textContent = due.length || "";
+        remList.innerHTML = due.map(function(b){
+          var wks = Math.round((today - S.parse(b.date)) / 6048e5), first = String(b.name||"").split(" ")[0];
+          var c = clientOf(b), msg = "Здрасти, "+first+"! Минаха "+wks+" седмици от последното подстригване. ";
+          if (c){ var C = S.config.card, ks = Object.keys(C.rewards).map(Number).filter(function(k){ return k > c.stamps; });
+            msg += c.stamps >= C.size ? "Картата ти е пълна, следващото е безплатно. " : (ks.length ? "До "+C.rewards[ks[0]].toLowerCase()+" ти остават "+(ks[0]-c.stamps)+" печата. " : ""); }
+          msg += "Запази час: "+siteUrl()+"#book или 0882 599 099 · WANTED" + (c ? "\nСпри известията: "+siteUrl()+"#notify" : "");
+          var ph = String(b.phone).replace(/[^0-9+]/g,"");
+          return '<li data-id="'+esc(b.id)+'"><div class="rem__who">'+esc(b.name)+'<small>Последно '+niceDay(b.date)+' · преди '+wks+' седм.</small></div><div class="rem__acts">'+
+            '<a class="chip" href="sms:'+esc(ph)+'?&body='+encodeURIComponent(msg)+'" data-sent>SMS</a><a class="chip" href="viber://chat?number='+esc(encodeURIComponent(ph.charAt(0)==="0" ? "+359"+ph.slice(1) : ph))+'" data-sent>Viber</a>'+
+            '<a class="chip" href="tel:'+esc(ph)+'">Обади се</a><button class="chip" type="button" data-sent>Готово</button></div></li>';
+        }).join("") || '<li class="mine__empty">Никой не чака напомняне. Всички са записани.</li>';
+      }).catch(function(){ remList.innerHTML = '<li class="mine__empty">Не успях да заредя.</li>'; });
+    }
+    remList.addEventListener("click", function(e){
+      var a = e.target.closest("[data-sent]"); if (!a) return;
+      var li = a.closest("li"), m = doneSet(); m[li.getAttribute("data-id")] = Date.now();
+      try { localStorage.setItem("wanted-reminded", JSON.stringify(m)); } catch(x){}
+      setTimeout(function(){ li.style.transition = "opacity .6s var(--ease)"; li.style.opacity = "0"; setTimeout(loadRem, 600); }, a.tagName==="A" ? 400 : 0);
+    });
+    panel.querySelectorAll(".atabs button").forEach(function(t){ t.addEventListener("click", function(){
+      var tab = t.getAttribute("data-tab");
+      panel.querySelectorAll(".atabs button").forEach(function(x){ x.classList.toggle("is-on", x===t); });
+      panel.classList.toggle("is-rem", tab==="rem"); panel.classList.toggle("is-cli", tab==="cli");
+      if (tab==="rem") loadRem(); if (tab==="cli") loadClients().then(renderClients);
+    }); });
+
+    /* clients: everyone with an account, one tap to text or call; news only to those who opted in */
+    var cliList = panel.querySelector(".cli__list"), cliQ = panel.querySelector(".cli__q"), news = panel.querySelector(".news");
+    function tel(p){ return String(p||"").replace(/[^0-9+]/g,""); }
+    function intl(p){ p = tel(p); return p.charAt(0)==="0" ? "+359"+p.slice(1) : p; }
+    function subs(){ return clients.filter(function(c){ return c.notify.news && digits(c.phone).length >= 6; }); }
+    function newsBody(){ var m = news.msg.value.trim(); return m ? m+"\n— WANTED Barbershop\nСпри известията: "+siteUrl()+"#notify" : ""; }
+    function renderNews(){
+      var l = subs(), body = newsBody(), a = news.querySelector(".news__sms");
+      news.querySelector(".news__n").textContent = l.length;
+      a.href = "sms:"+l.map(function(c){ return tel(c.phone); }).join(",")+"?&body="+encodeURIComponent(body);
+      a.classList.toggle("is-off", !l.length || !body); news.querySelector(".news__copy").classList.toggle("is-off", !l.length);
+    }
+    function renderClients(){
+      var q = cliQ.value.trim().toLowerCase(), qd = digits(q), size = S.config.card.size;
+      var l = clients.filter(function(c){ return !q || c.name.toLowerCase().indexOf(q) > -1 || (qd && digits(c.phone).indexOf(qd) > -1); })
+        .sort(function(a,b){ return a.name.localeCompare(b.name, "bg"); });
+      panel.querySelector(".cli__n").textContent = clients.length;
+      cliList.innerHTML = l.map(function(c){
+        var ph = tel(c.phone), tags = '<span class="tag">'+c.stamps+'/'+size+' печата</span>'+(c.notify.news?'<span class="tag">новини</span>':'')+(!c.notify.remind?'<span class="tag">без напомняния</span>':'');
+        return '<li><div class="rem__who">'+esc(c.name||c.email)+'<small>'+esc(c.phone||"няма телефон")+'</small><div class="cli__tags">'+tags+'</div></div>'+
+          (ph ? '<div class="rem__acts"><a class="chip" href="sms:'+esc(ph)+'">SMS</a><a class="chip" href="viber://chat?number='+esc(encodeURIComponent(intl(ph)))+'">Viber</a><a class="chip" href="tel:'+esc(ph)+'">Обади се</a></div>' : '')+'</li>';
+      }).join("") || '<li class="mine__empty">'+(q ? "Няма такъв клиент." : "Още няма клиенти с акаунт.")+'</li>';
+      renderNews();
+    }
+    cliQ.addEventListener("input", renderClients);
+    news.addEventListener("input", renderNews);
+    news.addEventListener("submit", function(e){ e.preventDefault(); });
+    news.querySelector(".news__copy").addEventListener("click", function(){
+      var b = this, t = subs().map(function(c){ return c.phone; }).join(", ");
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ b.textContent = "Копирани"; setTimeout(function(){ b.textContent = "Копирай номерата"; }, 2000); }, function(){});
+    });
+
+    function alertRow(row, msg){ var w = row.querySelector(".arow__who"); if (w) w.textContent = msg; }
+    document.addEventListener("keydown", function(e){ if (e.key==="Escape" && panel.classList.contains("is-open")) close(); });
+    S.onUser(function(u){ if ((!u || !u.admin) && panel.classList.contains("is-open")) close(); });
+  }
+
+  initScroll(); initBar(); initVideos(); initCerts(); initMenu(); initNavSpy(); initBooking(); initAccount(); initAdmin(); initBookTab(); initMagnet(); initCursor(); initSound();
+  var start = function(){
+    initLoader(function(){ document.body.classList.remove("is-loading"); if (ST) ST.refresh(); });
+    G.delayedCall(reduced ? .2 : 2.6, initHero);
+    initReveals();
+  };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+</body>
+</html>
