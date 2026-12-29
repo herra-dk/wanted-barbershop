@@ -19,14 +19,18 @@
     daysAhead: 60,
     // loyalty card (rewards are placeholders until the shop confirms them)
     card: { size: 10, rewards: { 5: "Брада безплатно", 10: "Подстрижка безплатно" }, inviteBonus: 1 },
-    remindWeeks: [2, 3, 4]
+    remindWeeks: [2, 3, 4],
+    maxAhead: 2          // upcoming bookings one client may hold from the site (admin: no limit)
   };
+  var OFF = {};          // days off (vacation), filled from the store: {"2027-01-05": "Отпуск"}
+  var SETTINGS = {accountOnly:false};
 
   function pad(n){ return (n<10?"0":"")+n; }
   function key(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
   function parse(k){ var p = k.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
-  function slotsFor(k){
+  function slotsFor(k, ignoreOff){
     var h = CONFIG.hours[parse(k).getDay()], out = [];
+    if (!ignoreOff && OFF[k] != null) return out;
     if (!h) return out;
     for (var m = h[0]*60; m + CONFIG.slotMin <= h[1]*60; m += CONFIG.slotMin) out.push(pad(Math.floor(m/60))+":"+pad(m%60));
     return out;
@@ -34,6 +38,9 @@
   function isAdminEmail(e){ return !!e && ADMIN_EMAILS.indexOf(String(e).toLowerCase()) > -1; }
   // notification choices: reminders on by default, news only if the client ticks it (opt-in)
   function notif(n){ n = n || {}; return {remind: n.remind !== false, news: n.news === true}; }
+  // phone key: the same number typed as 0888…, +359888… or with spaces maps to one key
+  function pkey(p){ var d = String(p||"").replace(/\D/g,""); return d.length >= 9 ? "0"+d.slice(-9) : d; }
+  function pkeys(p){ var k = pkey(p); return k.length === 10 ? [k, "359"+k.slice(1)] : [k]; }
   function err(code){ var e = new Error(code); e.code = code; return e; }
 
   var listeners = [], current = null;
@@ -107,8 +114,13 @@
     var api = {
       busy: function(from,to){ var o = {}; bookings().forEach(function(b){ if (b.date>=from && b.date<=to) (o[b.date] = o[b.date]||[]).push(b.time); }); return Promise.resolve(o); },
       add: function(b){
-        var l = bookings();
+        var l = bookings(), adm = current && current.admin;
         if (l.some(function(x){ return x.date===b.date && x.time===b.time; })) return Promise.resolve({ok:false,error:"taken"});
+        if (!adm){
+          if (read("wanted-off", {})[b.date] != null) return Promise.resolve({ok:false,error:"off"});
+          if (read("wanted-blocked", {})[pkey(b.phone)]) return Promise.resolve({ok:false,error:"refused"});
+          if (read("wanted-settings", {}).accountOnly && !current) return Promise.resolve({ok:false,error:"account"});
+        }
         b.id = b.date+"_"+b.time; b.uid = b.forOther ? (b.uid||"") : (current ? current.uid : ""); delete b.forOther; b.at = new Date().toISOString();
         l.push(b); write("wanted-bookings", l); return Promise.resolve({ok:true,id:b.id});
       },
@@ -121,6 +133,17 @@
         if (!b || !current || !(current.admin || b.uid===current.uid)) return Promise.reject(err("not-allowed"));
         write("wanted-bookings", l.filter(function(x){ return x.id!==bid; })); return Promise.resolve({ok:true});
       },
+      offDays: function(){ OFF = read("wanted-off", {}); return Promise.resolve(OFF); },
+      setOff: function(dates, on, note){ if (!current || !current.admin) return Promise.reject(err("not-admin"));
+        var o = read("wanted-off", {}); dates.forEach(function(d){ if (on) o[d] = note||""; else delete o[d]; }); write("wanted-off", o); OFF = o; return Promise.resolve(o); },
+      settings: function(){ SETTINGS = Object.assign({accountOnly:false}, read("wanted-settings", {})); return Promise.resolve(SETTINGS); },
+      setSettings: function(p){ if (!current || !current.admin) return Promise.reject(err("not-admin"));
+        SETTINGS = Object.assign({}, SETTINGS, p); write("wanted-settings", SETTINGS); return Promise.resolve(SETTINGS); },
+      blocked: function(){ if (!current || !current.admin) return Promise.reject(err("not-admin"));
+        var o = read("wanted-blocked", {}); return Promise.resolve(Object.keys(o).map(function(k){ return {key:k, name:o[k].name||"", at:o[k].at}; })); },
+      block: function(phone, name, on){ if (!current || !current.admin) return Promise.reject(err("not-admin"));
+        var o = read("wanted-blocked", {}), k = pkey(phone); if (on) o[k] = {name:name||"", at:new Date().toISOString()}; else delete o[k];
+        write("wanted-blocked", o); return Promise.resolve({ok:true}); },
       clients: function(){
         if (!current || !current.admin) return Promise.reject(err("not-admin"));
         var c = cards();
@@ -202,12 +225,18 @@
         return f.F.getDocs(q).then(function(s){ var o = {}; s.forEach(function(d){ var x = d.data(); (o[x.date] = o[x.date]||[]).push(x.time); }); return o; });
       }); },
       add: function(b){ return ready.then(function(f){
+        var adm = current && current.admin;
+        if (!adm && OFF[b.date] != null) return {ok:false,error:"off"};
+        if (!adm && SETTINGS.accountOnly && !current) return {ok:false,error:"account"};
         var id = b.date+"_"+b.time, uid = b.forOther ? (b.uid||"") : (current ? current.uid : "");
         var batch = f.F.writeBatch(f.db);
         batch.set(f.F.doc(f.db,"slots",id), {date:b.date, time:b.time, uid:uid});
         batch.set(f.F.doc(f.db,"bookings",id), {date:b.date, time:b.time, name:b.name, phone:b.phone, src:b.src||"сайт", uid:uid, remind:+b.remind||0, at:f.F.serverTimestamp()});
         return batch.commit().then(function(){ return {ok:true,id:id}; })
-          .catch(function(e){ if (/permission-denied|already-exists/.test(e.code||"")) return {ok:false,error:"taken"}; throw e; });
+          .catch(function(e){ if (!/permission-denied|already-exists/.test(e.code||"")) throw e;
+            // denied: either the slot was just taken, or the rules refused (blocked number, day off, account-only)
+            return f.F.getDoc(f.F.doc(f.db,"slots",id)).then(function(s){ return {ok:false, error: s.exists() ? "taken" : "refused"}; }, function(){ return {ok:false,error:"refused"}; });
+          });
       }); },
       mine: function(){ if (!current) return Promise.resolve([]); return ready.then(function(f){
         var q = f.F.query(f.F.collection(f.db,"bookings"), f.F.where("uid","==",current.uid), f.F.where("date",">=",key(new Date())));
@@ -220,6 +249,30 @@
       cancel: function(id){ return ready.then(function(f){
         var batch = f.F.writeBatch(f.db);
         batch.delete(f.F.doc(f.db,"bookings",id)); batch.delete(f.F.doc(f.db,"slots",id));
+        return batch.commit().then(function(){ return {ok:true}; });
+      }); },
+      offDays: function(){ return ready.then(function(f){
+        return f.F.getDocs(f.F.collection(f.db,"off")).then(function(s){ var o = {}; s.forEach(function(d){ o[d.id] = d.data().note||""; }); OFF = o; return o; });
+      }); },
+      setOff: function(dates, on, note){ return ready.then(function(f){
+        var batch = f.F.writeBatch(f.db);
+        dates.forEach(function(d){ var r = f.F.doc(f.db,"off",d); if (on) batch.set(r, {note:note||""}); else batch.delete(r); });
+        return batch.commit().then(function(){ dates.forEach(function(d){ if (on) OFF[d] = note||""; else delete OFF[d]; }); return OFF; });
+      }); },
+      settings: function(){ return ready.then(function(f){
+        return f.F.getDoc(f.F.doc(f.db,"settings","main")).then(function(s){ SETTINGS = Object.assign({accountOnly:false}, s.exists() ? s.data() : {}); return SETTINGS; });
+      }); },
+      setSettings: function(p){ return ready.then(function(f){
+        var n = Object.assign({}, SETTINGS, p); return f.F.setDoc(f.F.doc(f.db,"settings","main"), {accountOnly:!!n.accountOnly}).then(function(){ SETTINGS = n; return n; });
+      }); },
+      blocked: function(){ return ready.then(function(f){
+        return f.F.getDocs(f.F.collection(f.db,"blocked")).then(function(s){ var seen = {}, out = [];
+          s.forEach(function(d){ var k = pkey(d.id); if (seen[k]) return; seen[k] = 1; out.push({key:k, name:d.data().name||"", at:d.data().at||""}); }); return out; });
+      }); },
+      // a number is blocked under both spellings (0888… and 359888…) so the rules can match what was typed
+      block: function(phone, name, on){ return ready.then(function(f){
+        var batch = f.F.writeBatch(f.db);
+        pkeys(phone).forEach(function(k){ var r = f.F.doc(f.db,"blocked",k); if (on) batch.set(r, {name:name||"", at:new Date().toISOString()}); else batch.delete(r); });
         return batch.commit().then(function(){ return {ok:true}; });
       }); },
       clients: function(){ return ready.then(function(f){
@@ -261,7 +314,8 @@
   window.WantedStore = {
     demo: !FIREBASE,
     config: CONFIG,
-    key: key, parse: parse, pad: pad, slotsFor: slotsFor,
+    key: key, parse: parse, pad: pad, slotsFor: slotsFor, pkey: pkey,
+    off: function(){ return OFF; }, settingsNow: function(){ return SETTINGS; },
     auth: impl.auth,
     api: impl.api,
     user: function(){ return current; },

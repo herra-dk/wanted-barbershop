@@ -4,6 +4,11 @@ service cloud.firestore {
     // keep this list in sync with ADMIN_EMAILS in store.js
     function isAdmin() { return request.auth != null && request.auth.token.email in ['pawelnossov@gmail.com', 'salon@wanted-barbershop.firebaseapp.com', 'admin2@wanted-barbershop.firebaseapp.com']; }
     function me() { return request.auth != null ? request.auth.uid : ''; }
+    function path(c, id) { return /databases/$(db)/documents/$(c)/$(id); }
+    // day off (vacation) set by the admin: nobody else can book it
+    function isOff(date) { return exists(path('off', date)); }
+    // emergency switch: only signed-in clients may book
+    function accountOnly() { return exists(path('settings', 'main')) && get(path('settings', 'main')).data.accountOnly == true; }
 
     // public "busy" markers: no personal data, one doc per date_time, can't be overwritten
     match /slots/{id} {
@@ -11,7 +16,8 @@ service cloud.firestore {
       allow create: if !exists(/databases/$(db)/documents/slots/$(id))
                     && request.resource.data.keys().hasOnly(['date','time','uid'])
                     && id == request.resource.data.date + '_' + request.resource.data.time
-                    && (request.resource.data.uid == '' || request.resource.data.uid == me());
+                    && (request.resource.data.uid == '' || request.resource.data.uid == me())
+                    && (isAdmin() || !isOff(request.resource.data.date));
       allow delete: if isAdmin() || (request.auth != null && resource.data.uid == me());
     }
 
@@ -23,7 +29,9 @@ service cloud.firestore {
                     && request.resource.data.name is string && request.resource.data.name.size() < 80
                     && request.resource.data.phone is string && request.resource.data.phone.size() < 30
                     && (request.resource.data.uid == '' || request.resource.data.uid == me())
-                    && (request.resource.data.src == 'сайт' || isAdmin());
+                    && (request.resource.data.src == 'сайт' || isAdmin())
+                    && (isAdmin() || !exists(path('blocked', request.resource.data.phone.replace('[^0-9]', ''))))
+                    && (isAdmin() || !accountOnly() || me() != '');
       allow delete: if isAdmin() || (request.auth != null && resource.data.uid == me());
     }
 
@@ -34,6 +42,18 @@ service cloud.firestore {
     }
 
     // loyalty card: only the admin gives stamps; the owner can look at their own
+    match /off/{date} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /blocked/{key} {
+      allow read, write: if isAdmin();
+    }
+
     match /cards/{uid} {
       allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
       allow write: if isAdmin();

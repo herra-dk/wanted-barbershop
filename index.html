@@ -374,7 +374,33 @@ img,video{display:block;max-width:100%}
 .rem{display:none;flex:1;overflow:auto;padding:18px var(--pad) 40px}
 .admin.is-rem .rem{display:block}
 .admin.is-rem .days,.admin.is-rem .admin__sum,.admin.is-rem .admin__list{display:none}
-.cli{display:none;flex:1;overflow:auto;padding:18px var(--pad) 40px}
+.cli,.vac{display:none;flex:1;overflow:auto;padding:18px var(--pad) 40px}
+.admin.is-off .vac{display:block}
+.admin.is-off .days,.admin.is-off .admin__sum,.admin.is-off .admin__list{display:none}
+.vac__grid{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.vac__hint{color:var(--mute);font-size:13px;line-height:1.5;margin-top:16px}
+.day.is-off{color:rgba(242,240,236,.35);text-decoration:line-through}
+.vac .day{cursor:pointer}
+.vac .day.is-off{background:none;border:1px dashed rgba(242,240,236,.55);color:var(--paper);text-decoration:line-through}
+.vac .day.is-start{background:var(--paper);color:var(--ink);text-decoration:none;border-color:var(--paper)}
+.vac .day.has-b::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor}
+.vac .day{position:relative}
+.vac__sel{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:24px;min-height:60px;color:var(--mute);font-size:14px;line-height:1.5}
+.vac__sel b{color:var(--paper);font-weight:400}
+.vac__sel .pill{height:42px;font-size:12px;margin-top:12px;margin-right:6px}
+.vac__warn{margin-top:12px;border-top:1px solid var(--line)}
+.vac__warn li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--paper);font-size:14px}
+.vac__warn small{display:block;color:var(--mute);font-size:12px}
+.vac__list{list-style:none;margin-top:10px;border-top:1px solid var(--line)}
+.vac__list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vac__list small{color:var(--mute);font-size:12px;margin-left:8px}
+.guard{display:grid;gap:4px;max-width:720px;margin-bottom:26px}
+.guard .cap{color:var(--mute)}
+.guard__bl{font-size:13px;color:var(--mute)}
+.guard__bl li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--paper)}
+.book__gate{display:grid;gap:14px;padding:20px 0;color:var(--mute);font-size:14px}
+.form.is-gated{display:none}
+.dchip.is-offd{border-style:dashed}
 .admin.is-cli .cli{display:block}
 .admin.is-cli .days,.admin.is-cli .admin__sum,.admin.is-cli .admin__list{display:none}
 .news{display:grid;gap:10px;padding:18px;border:1px solid var(--line);border-radius:16px;margin-bottom:26px;max-width:720px}
@@ -454,11 +480,14 @@ img,video{display:block;max-width:100%}
   .book{grid-template-columns:1fr}
   .book__col+.book__col{border-left:0;border-top:1px solid var(--line)}
   .admin__top h3{display:none}
-  .atabs{margin-left:0}
+  .atabs{margin-left:0;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 2*var(--pad) - 56px)}
+  .atabs::-webkit-scrollbar{display:none}
+  .atabs button{flex:0 0 auto}
   .atabs button{padding:0 9px;letter-spacing:.06em;font-size:10px}
   .loyal{grid-template-columns:1fr;gap:18px}
   .loyal__btn{justify-self:start}
   .cli__q{min-width:0;width:100%}
+  .vac__grid{grid-template-columns:1fr}
   .slots{grid-template-columns:repeat(3,1fr)}
   .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(14,14,14,.78)}
   .bar__right .sound,.bar__right .acct{display:none}
@@ -586,7 +615,7 @@ img,video{display:block;max-width:100%}
 <section class="admin" aria-label="Админ панел" aria-hidden="true">
   <div class="admin__top">
     <h3><svg viewBox="0 0 707 273" aria-hidden="true"><use href="#logo"/></svg>Админ</h3>
-    <div class="atabs glass" role="tablist"><button type="button" role="tab" class="is-on" data-tab="day">Часове</button><button type="button" role="tab" data-tab="rem">Напомняния<i class="atabs__n"></i></button><button type="button" role="tab" data-tab="cli">Клиенти</button></div>
+    <div class="atabs glass" role="tablist"><button type="button" role="tab" class="is-on" data-tab="day">Часове</button><button type="button" role="tab" data-tab="rem">Напомняния<i class="atabs__n"></i></button><button type="button" role="tab" data-tab="cli">Клиенти</button><button type="button" role="tab" data-tab="off">Отпуск</button></div>
     <button class="icon-btn glass admin__x" type="button" aria-label="Затвори панела"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="days" role="tablist" aria-label="Дни"></div>
@@ -596,6 +625,20 @@ img,video{display:block;max-width:100%}
     <p class="rem__lead">Клиенти, на които им е време за ново подстригване и още нямат час. Пиши им с едно натискане.</p>
     <ul class="rem__list"></ul>
   </div>
+  <div class="vac">
+    <div class="vac__grid">
+      <div class="vac__cal">
+        <div class="cal__head"><div class="cal__month vac__month"></div><div class="cal__nav"><button class="icon-btn vac__prev" type="button" aria-label="Предишен месец"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="icon-btn vac__next" type="button" aria-label="Следващ месец"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+        <div class="cal__grid vac__days"></div>
+        <p class="vac__hint">Натисни ден, за да го направиш почивен. Натисни първия и после последния ден за цял отпуск.</p>
+      </div>
+      <div class="vac__side">
+        <div class="vac__sel"></div>
+        <span class="cap" style="color:var(--mute)">Почивни дни напред</span>
+        <ul class="vac__list"></ul>
+      </div>
+    </div>
+  </div>
   <div class="cli">
     <form class="news" novalidate>
       <span class="cap">Новина до абонираните · <b class="news__n">0</b></span>
@@ -603,6 +646,11 @@ img,video{display:block;max-width:100%}
       <div class="news__acts"><a class="pill pill--solid news__sms" href="#">SMS до всички</a><button class="pill glass news__copy" type="button">Копирай номерата</button></div>
       <p class="news__note">Към всяко съобщение се добавя линк, от който клиентът спира известията.</p>
     </form>
+    <div class="guard">
+      <span class="cap">Защита</span>
+      <label class="sw"><span><b>Записване само с акаунт</b><small>Пусни го, ако някой пълни часовете на шега. Гостите тогава трябва да влязат.</small></span><input type="checkbox" class="guard__acc"><i></i></label>
+      <div class="guard__bl"></div>
+    </div>
     <div class="cli__head"><span class="cap">Клиенти с акаунт · <b class="cli__n">0</b></span><input class="cli__q" type="search" placeholder="Търси име или телефон" aria-label="Търси клиент"></div>
     <ul class="cli__list"></ul>
   </div>
@@ -632,6 +680,7 @@ img,video{display:block;max-width:100%}
       <div class="book__col pick">
         <div class="step cap"><b>2</b>Избери час</div>
         <div class="slots" aria-live="polite"><p class="slots__empty">Първо избери ден от календара.</p></div>
+        <div class="book__gate" style="display:none"><p>В момента часове се записват само с акаунт.</p><button class="pill pill--solid" type="button">Вход / Регистрация</button></div>
         <form class="form" novalidate>
           <div class="step cap" style="margin:6px 0 4px"><b>3</b>Твоите данни</div>
           <div class="field"><input name="name" type="text" placeholder="Име" autocomplete="name" required minlength="2" aria-label="Име"></div>
@@ -1012,8 +1061,19 @@ img,video{display:block;max-width:100%}
     var last = new Date(today); last.setDate(last.getDate()+CFG.daysAhead);
     var view = new Date(today.getFullYear(), today.getMonth(), 1), selDay = null, selTime = null, busyMap = {}, sending = false, lastDone = null;
 
-    function open(d){ return !!CFG.hours[d.getDay()] && d>=today && d<=last; }
-    function refreshBusy(){ return S.api.busy(key(today), key(last)).then(function(m){ busyMap = m||{}; }).catch(function(){}); }
+    function open(d){ return !!CFG.hours[d.getDay()] && S.off()[key(d)] == null && d>=today && d<=last; }
+    function refreshBusy(){ return Promise.all([S.api.busy(key(today), key(last)), S.api.offDays(), S.api.settings()])
+      .then(function(r){ busyMap = r[0]||{}; applyGate(); }).catch(function(){}); }
+    // guests: remember this browser's own upcoming bookings, for the per-client limit
+    function myLocal(){ try { var t = key(today); return (JSON.parse(localStorage.getItem("wanted-my"))||[]).filter(function(b){ return b.date >= t; }); } catch(e){ return []; } }
+    function addLocal(b){ try { var l = myLocal(); l.push({id:b.date+"_"+b.time, date:b.date, phone:S.pkey(b.phone)}); localStorage.setItem("wanted-my", JSON.stringify(l)); } catch(e){} }
+    function upcomingCount(phone){
+      var loc = myLocal().length;
+      return (S.user() ? S.api.mine().then(function(l){ return l.length; }).catch(function(){ return 0; }) : Promise.resolve(0)).then(function(n){ return Math.max(n, loc); });
+    }
+    var gate = root.querySelector(".book__gate");
+    function applyGate(){ var need = S.settingsNow().accountOnly && !S.user(); form.classList.toggle("is-gated", need); gate.style.display = need ? "" : "none"; }
+    gate.querySelector("button").addEventListener("click", function(){ window.WantedUI && window.WantedUI.openAccount("login"); });
 
     function renderCal(){
       monthEl.textContent = MONTHS[view.getMonth()]+" "+view.getFullYear();
@@ -1024,7 +1084,7 @@ img,video{display:block;max-width:100%}
       for (var i=0;i<lead;i++) html += '<span class="day is-blank"></span>';
       for (var dd=1; dd<=days; dd++){
         var d = new Date(view.getFullYear(), view.getMonth(), dd), k = key(d);
-        html += '<button type="button" class="day'+(+d===+today?' is-today':'')+(selDay===k?' is-sel':'')+'" data-k="'+k+'"'+(open(d)?'':' disabled')+
+        html += '<button type="button" class="day'+(+d===+today?' is-today':'')+(selDay===k?' is-sel':'')+(S.off()[k]!=null&&d>=today?' is-off':'')+'" data-k="'+k+'"'+(open(d)?'':' disabled')+
           ' aria-label="'+dd+' '+MONTHS[d.getMonth()]+'">'+dd+'</button>';
       }
       grid.innerHTML = html;
@@ -1064,9 +1124,19 @@ img,video{display:block;max-width:100%}
       var b = {date:selDay, time:selTime, name:form.name.value.trim(), phone:form.phone.value.trim(), src:"сайт", remind:remind};
       var when = label();
       sending = true; update(); note.textContent = "Записвам…";
-      S.api.add(b).then(function(r){
+      upcomingCount(b.phone).then(function(n){
+        if (n >= CFG.maxAhead && !(S.user() && S.user().admin)) return {ok:false, error:"limit"};
+        return S.api.add(b);
+      }).then(function(r){
         sending = false;
-        if (!r || !r.ok){ note.textContent = "Този час току-що се зае. Избери друг."; selTime = null; return refreshBusy().then(function(){ renderSlots(); update(); }); }
+        if (!r || !r.ok){
+          var why = {limit:"Можеш да имаш до "+CFG.maxAhead+" запазени часа напред. За повече звънни на 0882 599 099.",
+            off:"Този ден не работим. Избери друг.", account:"В момента се записва само с акаунт. Влез или си направи.",
+            refused:"Не успяхме да те запишем. Звънни на 0882 599 099."}[r && r.error] || "Този час току-що се зае. Избери друг.";
+          note.textContent = why; if (!r || r.error==="taken" || r.error==="off"){ selTime = null; if (r && r.error==="off") selDay = null; }
+          update(); return refreshBusy().then(function(){ renderCal(); renderSlots(); update(); });
+        }
+        if (!S.user()) addLocal(b);
         (busyMap[b.date] = busyMap[b.date]||[]).push(b.time);
         root.querySelector(".done__txt").textContent = b.name+", чакаме те "+when+". Подстрижка, 15 €.";
         lastDone = {date:b.date, time:b.time, remind:remind};
@@ -1087,10 +1157,10 @@ img,video{display:block;max-width:100%}
     });
     S.onUser(function(u){
       if (u){ form.name.value = u.name||""; form.phone.value = u.phone||""; }
-      update();
+      applyGate(); update();
     });
-    document.addEventListener("wanted:changed", function(){ refreshBusy().then(renderSlots); });
-    renderCal(); update(); refreshBusy();
+    document.addEventListener("wanted:changed", function(){ refreshBusy().then(function(){ renderCal(); renderSlots(); }); });
+    renderCal(); update(); refreshBusy().then(renderCal);
   }
 
   /* ---------- account: optional login, "my bookings", entry to the admin panel ---------- */
@@ -1257,24 +1327,24 @@ img,video{display:block;max-width:100%}
     var SHORT = ["нд","пн","вт","ср","чт","пт","сб"];
 
     function dayKeys(){ var out = []; for (var i=0;i<21;i++){ var d = new Date(today); d.setDate(d.getDate()+i); out.push(S.key(d)); } return out; }
-    function firstOpen(){ return dayKeys().filter(function(k){ return S.slotsFor(k).length; })[0]; }
+    function firstOpen(){ return dayKeys().filter(function(k){ return S.slotsFor(k).length; })[0] || dayKeys().filter(function(k){ return S.slotsFor(k,true).length; })[0]; }
     function renderDays(){
       var counts = {}; data.forEach(function(b){ counts[b.date] = (counts[b.date]||0)+1; });
       days.innerHTML = dayKeys().map(function(k){
-        var d = S.parse(k), open = S.slotsFor(k).length > 0;
-        return '<button class="dchip'+(k===sel?' is-sel':'')+'" type="button" role="tab" data-k="'+k+'"'+(open?'':' disabled')+'><span>'+SHORT[d.getDay()]+'</span><b>'+d.getDate()+'</b><i>'+(counts[k]?counts[k]+' ч.':'&nbsp;')+'</i></button>';
+        var d = S.parse(k), open = S.slotsFor(k,true).length > 0, off = S.off()[k] != null;
+        return '<button class="dchip'+(k===sel?' is-sel':'')+(off?' is-offd':'')+'" type="button" role="tab" data-k="'+k+'"'+(open?'':' disabled')+'><span>'+SHORT[d.getDay()]+'</span><b>'+d.getDate()+'</b><i>'+(off?'почивен':(counts[k]?counts[k]+' ч.':'&nbsp;'))+'</i></button>';
       }).join("");
     }
     function renderList(){
       var booked = {}; data.forEach(function(b){ if (b.date===sel) booked[b.time] = b; });
-      var now = new Date(), n = Object.keys(booked).length, slots = S.slotsFor(sel);
-      panel.querySelector(".admin__day").textContent = niceDay(sel);
-      panel.querySelector(".admin__count").textContent = n+" / "+slots.length+" заети";
+      var now = new Date(), n = Object.keys(booked).length, slots = S.slotsFor(sel, true), off = S.off()[sel] != null;
+      panel.querySelector(".admin__day").textContent = niceDay(sel) + (off ? " · почивен" : "");
+      panel.querySelector(".admin__count").textContent = off ? (n ? n+" записани, обади им се" : "никой не е записан") : n+" / "+slots.length+" заети";
       list.innerHTML = slots.map(function(t){
         var b = booked[t], at = S.parse(sel); at.setHours(+t.slice(0,2), +t.slice(3), 0, 0);
         var past = at < now ? " is-past" : "";
         if (b) return '<li class="arow is-booked'+past+'" data-id="'+esc(b.id)+'"><button class="arow__main" type="button"><span class="arow__t">'+t+'</span><span class="arow__who">'+esc(b.name)+'<small>'+esc(b.phone)+'</small></span><span class="tag">'+esc(b.src||"сайт")+'</span></button>'+
-          '<div class="arow__acts"><a class="chip" href="tel:'+esc(String(b.phone).replace(/[^0-9+]/g,""))+'">Обади се</a><button class="chip" type="button" data-cancel>Откажи часа</button>'+
+          '<div class="arow__acts"><a class="chip" href="tel:'+esc(String(b.phone).replace(/[^0-9+]/g,""))+'">Обади се</a><button class="chip" type="button" data-cancel>Откажи часа</button>'+(b.src!=="телефон" ? '<button class="chip" type="button" data-block>Блокирай номера</button>' : '')+
           (function(){ var c = clientOf(b), uid = b.uid || (c && c.uid);
             return uid ? '<span class="acard" data-uid="'+esc(uid)+'">Карта'+(!b.uid?' (по телефон)':'')+' <b>…</b><button class="chip" type="button" data-stamp>+ Печат</button></span>' : ''; })()+'</div></li>';
         return '<li class="arow is-free'+past+'" data-t="'+t+'"><button class="arow__main" type="button"'+(past?' disabled':'')+'><span class="arow__t">'+t+'</span><span class="arow__who">свободно</span><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>'+
@@ -1288,7 +1358,7 @@ img,video{display:block;max-width:100%}
     function clientOf(b){ return (b.uid && byUid[b.uid]) || byPhone[digits(b.phone).slice(-9)] || null; }
     function load(){
       var keys = dayKeys();
-      return Promise.all([S.api.list(keys[0], keys[keys.length-1]), loadClients()]).then(function(r){ data = r[0]; renderDays(); renderList(); })
+      return Promise.all([S.api.list(keys[0], keys[keys.length-1]), loadClients(), S.api.offDays()]).then(function(r){ data = r[0]; renderDays(); renderList(); })
         .catch(function(){ list.innerHTML = '<li class="mine__empty">Нямаш достъп. Влез като админ.</li>'; });
     }
     function open(){
@@ -1307,6 +1377,13 @@ img,video{display:block;max-width:100%}
         var was = row.classList.contains("is-edit") || row.classList.contains("is-open");
         list.querySelectorAll(".arow").forEach(function(r){ r.classList.remove("is-edit","is-open"); });
         if (!was){ row.classList.add(row.classList.contains("is-free") ? "is-edit" : "is-open"); var i = row.querySelector("input"); if (i) i.focus(); loadCard(row); }
+        return;
+      }
+      var bl = e.target.closest("[data-block]");
+      if (bl){
+        if (!bl.classList.contains("is-warn")){ bl.classList.add("is-warn"); bl.textContent = "Блокирай и откажи всичките му часове?"; return; }
+        var b0 = data.filter(function(x){ return x.id===row.getAttribute("data-id"); })[0]; if (!b0) return;
+        bl.disabled = true; blockAll(b0).then(function(n){ bl.textContent = "Блокиран · отказани "+n; load(); document.dispatchEvent(new CustomEvent("wanted:changed")); });
         return;
       }
       var st = e.target.closest("[data-stamp]");
@@ -1332,6 +1409,82 @@ img,video{display:block;max-width:100%}
         load(); document.dispatchEvent(new CustomEvent("wanted:changed"));
       });
     });
+    // block a number and cancel every upcoming booking made with it (or by the same account)
+    function blockAll(b){
+      var pk = S.pkey(b.phone), tk = S.key(today);
+      return S.api.block(b.phone, b.name, true).then(function(){ return S.api.list(tk, addDays(tk, S.config.daysAhead)); }).then(function(l){
+        var mine = l.filter(function(x){ return S.pkey(x.phone)===pk || (b.uid && x.uid===b.uid); });
+        return Promise.all(mine.map(function(x){ return S.api.cancel(x.id); })).then(function(){ return mine.length; });
+      });
+    }
+
+    /* days off: tap a day to toggle it, or tap a first and a last day for a whole vacation */
+    var vac = panel.querySelector(".vac"), vDays = vac.querySelector(".vac__days"), vSel = vac.querySelector(".vac__sel"), vList = vac.querySelector(".vac__list");
+    var vView = new Date(today.getFullYear(), today.getMonth(), 1), vStart = null, vPick = null, vBook = {};
+    var MONTHS_N = ["Януари","Февруари","Март","Април","Май","Юни","Юли","Август","Септември","Октомври","Ноември","Декември"];
+    function rangeKeys(a, b){ if (a > b){ var t = a; a = b; b = t; } var out = [], k = a; while (k <= b){ if (S.slotsFor(k,true).length) out.push(k); k = addDays(k,1); } return out; }
+    function loadVac(){
+      var tk = S.key(today);
+      return Promise.all([S.api.offDays(), S.api.list(tk, addDays(tk, 120))]).then(function(r){
+        vBook = {}; r[1].forEach(function(b){ (vBook[b.date] = vBook[b.date]||[]).push(b); }); renderVac();
+      });
+    }
+    function renderVac(){
+      var off = S.off(), tk = S.key(today);
+      vac.querySelector(".vac__month").textContent = MONTHS_N[vView.getMonth()]+" "+vView.getFullYear();
+      vac.querySelector(".vac__prev").disabled = vView <= new Date(today.getFullYear(), today.getMonth(), 1);
+      var h = ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].map(function(d){ return '<div class="cal__dow cap">'+d+'</div>'; }).join("");
+      var lead = (vView.getDay()+6)%7, n = new Date(vView.getFullYear(), vView.getMonth()+1, 0).getDate();
+      for (var i=0;i<lead;i++) h += '<span class="day is-blank"></span>';
+      for (var dd=1; dd<=n; dd++){
+        var d = new Date(vView.getFullYear(), vView.getMonth(), dd), k = S.key(d), work = S.slotsFor(k,true).length > 0 && k >= tk;
+        var sel = vPick && vPick.indexOf(k) > -1;
+        h += '<button type="button" class="day'+(off[k]!=null?' is-off':'')+(k===vStart||sel?' is-start':'')+(vBook[k]?' has-b':'')+'" data-k="'+k+'"'+(work?'':' disabled')+'>'+dd+'</button>';
+      }
+      vDays.innerHTML = h;
+      var up = Object.keys(off).filter(function(k){ return k >= tk; }).sort();
+      vList.innerHTML = up.map(function(k){ var nb = (vBook[k]||[]).length;
+        return '<li><span>'+niceDay(k)+(nb?'<small>'+nb+' записани</small>':'')+'</span><button class="chip" type="button" data-unoff="'+k+'">Махни</button></li>'; }).join("")
+        || '<li class="mine__empty">Няма почивни дни напред.</li>';
+      renderPick();
+    }
+    function renderPick(){
+      if (!vPick){ vSel.innerHTML = vStart ? "Избран е <b>"+niceDay(vStart)+"</b>. Натисни последния ден на отпуска или пак същия ден." : "Избери ден или период в календара."; return; }
+      var off = S.off(), allOff = vPick.every(function(k){ return off[k]!=null; }), booked = [];
+      vPick.forEach(function(k){ (vBook[k]||[]).forEach(function(b){ booked.push(b); }); });
+      var lbl = vPick.length===1 ? niceDay(vPick[0]) : niceDay(vPick[0])+" – "+niceDay(vPick[vPick.length-1])+" ("+vPick.length+" работни дни)";
+      vSel.innerHTML = "<b>"+lbl+"</b>"+
+        '<div><button class="pill pill--solid" type="button" data-setoff="'+(allOff?0:1)+'">'+(allOff?"Махни почивката":"Направи почивен")+'</button><button class="pill glass" type="button" data-clear>Отказ</button></div>'+
+        (booked.length ? '<p style="margin-top:14px">Тези клиенти вече са записани. Обади им се или им пиши:</p><ul class="vac__warn">'+booked.map(function(b){ var ph = String(b.phone).replace(/[^0-9+]/g,"");
+          return '<li><div>'+esc(b.name)+'<small>'+niceDay(b.date)+' · '+b.time+' · '+esc(b.phone)+'</small></div><div class="rem__acts"><a class="chip" href="sms:'+esc(ph)+'?&body='+encodeURIComponent("Здрасти, "+String(b.name).split(" ")[0]+"! На "+niceDay(b.date)+" няма да работим. Запази си нов час: "+siteUrl()+"#book или 0882 599 099 · WANTED")+'">SMS</a><a class="chip" href="tel:'+esc(ph)+'">Обади се</a></div></li>'; }).join("")+'</ul>' : "");
+    }
+    vDays.addEventListener("click", function(e){
+      var b = e.target.closest(".day"); if (!b || b.disabled) return; var k = b.getAttribute("data-k");
+      if (vPick || !vStart){ vPick = null; vStart = k; }
+      else { vPick = rangeKeys(vStart, k); vStart = null; }
+      renderVac();
+    });
+    vSel.addEventListener("click", function(e){
+      if (e.target.closest("[data-clear]")){ vPick = null; vStart = null; renderVac(); return; }
+      var b = e.target.closest("[data-setoff]"); if (!b) return;
+      b.disabled = true; S.api.setOff(vPick, b.getAttribute("data-setoff")==="1", "Отпуск").then(function(){ document.dispatchEvent(new CustomEvent("wanted:changed")); renderVac(); });
+    });
+    vList.addEventListener("click", function(e){ var b = e.target.closest("[data-unoff]"); if (!b) return;
+      S.api.setOff([b.getAttribute("data-unoff")], false).then(function(){ document.dispatchEvent(new CustomEvent("wanted:changed")); renderVac(); }); });
+    vac.querySelector(".vac__prev").addEventListener("click", function(){ vView = new Date(vView.getFullYear(), vView.getMonth()-1, 1); renderVac(); });
+    vac.querySelector(".vac__next").addEventListener("click", function(){ vView = new Date(vView.getFullYear(), vView.getMonth()+1, 1); renderVac(); });
+
+    /* protection: account-only switch + blocked numbers */
+    var guard = panel.querySelector(".guard"), gAcc = guard.querySelector(".guard__acc"), gBl = guard.querySelector(".guard__bl");
+    function loadGuard(){
+      return Promise.all([S.api.settings(), S.api.blocked()]).then(function(r){
+        gAcc.checked = !!r[0].accountOnly;
+        gBl.innerHTML = r[1].length ? '<p style="margin-top:12px">Блокирани номера</p><ul>'+r[1].map(function(x){ return '<li><span>'+esc(x.key)+(x.name?' · '+esc(x.name):'')+'</span><button class="chip" type="button" data-unblock="'+esc(x.key)+'">Махни</button></li>'; }).join("")+'</ul>' : "";
+      }).catch(function(){});
+    }
+    gAcc.addEventListener("change", function(){ S.api.setSettings({accountOnly:gAcc.checked}).then(function(){ document.dispatchEvent(new CustomEvent("wanted:changed")); }); });
+    gBl.addEventListener("click", function(e){ var b = e.target.closest("[data-unblock]"); if (!b) return; S.api.block(b.getAttribute("data-unblock"), "", false).then(loadGuard); });
+
     function paintCard(ac, n, bonus){
       var size = S.config.card.size, st = ac.querySelector("[data-stamp]"), g = S.config.card.rewards[n];
       ac.querySelector("b").textContent = n+"/"+size + (bonus ? " · +"+bonus+" за покана" : "") + (g && n<size ? " · "+g.toLowerCase() : "");
@@ -1378,8 +1531,8 @@ img,video{display:block;max-width:100%}
     panel.querySelectorAll(".atabs button").forEach(function(t){ t.addEventListener("click", function(){
       var tab = t.getAttribute("data-tab");
       panel.querySelectorAll(".atabs button").forEach(function(x){ x.classList.toggle("is-on", x===t); });
-      panel.classList.toggle("is-rem", tab==="rem"); panel.classList.toggle("is-cli", tab==="cli");
-      if (tab==="rem") loadRem(); if (tab==="cli") loadClients().then(renderClients);
+      panel.classList.toggle("is-rem", tab==="rem"); panel.classList.toggle("is-cli", tab==="cli"); panel.classList.toggle("is-off", tab==="off");
+      if (tab==="rem") loadRem(); if (tab==="cli"){ loadClients().then(renderClients); loadGuard(); } if (tab==="off") loadVac();
     }); });
 
     /* clients: everyone with an account, one tap to text or call; news only to those who opted in */
