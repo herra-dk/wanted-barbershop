@@ -404,7 +404,7 @@ body.no-loyal .loyal,body.no-loyal .book__card,body.no-loyal .card,body.no-loyal
 .music__btn{height:44px;font-size:11px}
 .music__eq{display:flex;align-items:flex-end;gap:2px;height:12px}
 .music__eq i{width:2px;height:4px;background:currentColor;border-radius:1px}
-.music.is-open .music__eq i{animation:eq 1.1s var(--ease) infinite alternate}
+.music.is-open-eq .music__eq i,.music.is-open .music__eq i{animation:eq 1.1s var(--ease) infinite alternate}
 .music.is-open .music__eq i:nth-child(2){animation-delay:-.4s}.music.is-open .music__eq i:nth-child(3){animation-delay:-.8s}
 @keyframes eq{to{height:12px}}
 .music__panel{width:min(360px,calc(100vw - 2*var(--pad)));border-radius:18px;overflow:hidden;padding:8px;opacity:0;transform:translateY(14px) scale(.985);pointer-events:none;
@@ -413,6 +413,22 @@ body.no-loyal .loyal,body.no-loyal .book__card,body.no-loyal .card,body.no-loyal
 .music__frame iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;filter:grayscale(1)}
 .music__frame iframe.is-yt{height:200px}
 body.is-booking .music,body.is-admin .music{display:none}
+.mp{padding:10px 10px 6px}
+.mp__now b{display:block;font-weight:400;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp__now small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.mp__bar{height:2px;background:var(--line);border-radius:1px;margin:12px 0 8px;overflow:hidden}
+.mp__bar i{display:block;height:100%;width:0;background:var(--paper)}
+.mp__ctl{display:flex;justify-content:space-between;align-items:center}
+.mp__ctl .icon-btn{width:40px;height:40px;background:none;border:0}
+.mp__ctl svg{width:18px;height:18px}
+.mp__play{border:1px solid var(--line)!important;border-radius:50%}
+.mp__play .pa,.mp.is-playing .mp__play .pl{display:none}.mp.is-playing .mp__play .pa{display:block}
+.mp__vol{display:flex;align-items:center;gap:10px;padding:6px 4px 2px;color:var(--mute)}
+.mp__vol svg{width:16px;height:16px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.3}
+.mp__vol input{flex:1;-webkit-appearance:none;appearance:none;height:2px;background:var(--line);border-radius:1px;outline:none;cursor:pointer}
+.mp__vol input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--paper);border:0}
+.mp__vol input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--paper);border:0}
+.mp__shuf{opacity:.35}.mp__shuf.is-on{opacity:1}
 .guard__music{padding:14px 0;border-bottom:1px solid var(--line)}
 .guard__music b{display:block;font-weight:400;font-size:14px;color:var(--paper)}
 .guard__music small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
@@ -529,7 +545,19 @@ body.is-booking .music,body.is-admin .music{display:none}
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"></div>
 <div class="music" hidden>
-  <div class="music__panel glass" aria-hidden="true"><div class="music__frame"></div></div>
+  <div class="music__panel glass" aria-hidden="true"><div class="music__frame"></div>
+    <div class="mp" hidden>
+      <div class="mp__now"><b class="mp__title"></b><small class="mp__artist"></small></div>
+      <div class="mp__bar"><i></i></div>
+      <div class="mp__ctl">
+        <button class="icon-btn mp__shuf is-on" type="button" aria-label="Разбъркано" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.3 0 2.3-.4 3.1-1.2M14.4 8.2c.8-.8 1.8-1.2 3.1-1.2H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></svg></button>
+        <button class="icon-btn mp__prev" type="button" aria-label="Предишна"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5 9 12l10 7z"/></svg></button>
+        <button class="icon-btn mp__play" type="button" aria-label="Пусни"><svg class="pl" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="pa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+        <button class="icon-btn mp__next" type="button" aria-label="Следваща"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l10 7-10 7z"/></svg></button>
+      </div>
+      <label class="mp__vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/></svg><input type="range" min="0" max="1" step="0.05" aria-label="Сила на звука"></label>
+    </div>
+  </div>
   <button class="pill glass music__btn" type="button" aria-expanded="false"><span class="music__eq" aria-hidden="true"><i></i><i></i><i></i></span><span>Музиката в салона</span></button>
 </div>
 
@@ -1022,8 +1050,56 @@ body.is-booking .music,body.is-admin .music{display:none}
     return null;
   }
   function initLoyalty(){ if (window.WantedStore && !window.WantedStore.config.loyalty) document.body.classList.add("no-loyal"); }
+  function initPlayer(T){
+    var box = document.querySelector(".music"), btn = box.querySelector(".music__btn"), mp = box.querySelector(".mp"), bar = mp.querySelector(".mp__bar i");
+    var a = new Audio(), order = [], pos = 0, shuffle = true, playing = false, fadeT = null;
+    // quiet by default so nobody's ears get blasted; the visitor's own level is remembered
+    var vol = .3; try { var sv = parseFloat(localStorage.getItem("wanted-vol")); if (!isNaN(sv)) vol = sv; } catch(e){}
+    var vIn = mp.querySelector(".mp__vol input"); vIn.value = vol;
+    vIn.addEventListener("input", function(){ vol = +vIn.value; clearInterval(fadeT); if (playing) a.volume = vol; try { localStorage.setItem("wanted-vol", vol); } catch(e){} });
+    a.preload = "none"; a.volume = 0;
+    box.hidden = false; mp.hidden = false; box.querySelector(".music__frame").style.display = "none";
+    function mkOrder(keep){ order = T.map(function(_,i){ return i; });
+      if (shuffle) for (var i=order.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+      if (keep != null){ order.splice(order.indexOf(keep),1); order.unshift(keep); } pos = 0; }
+    function fade(to, ms, done){ clearInterval(fadeT); var from = a.volume, t0 = Date.now();
+      fadeT = setInterval(function(){ var k = Math.min(1,(Date.now()-t0)/ms); a.volume = from + (to-from)*(k*k*(3-2*k)); if (k>=1){ clearInterval(fadeT); done && done(); } }, 30); }
+    function show(){ var t = T[order[pos]]; mp.querySelector(".mp__title").textContent = t.title; mp.querySelector(".mp__artist").textContent = t.artist||""; }
+    function load(play){ var t = T[order[pos]]; a.src = t.src; show(); if (play){ a.volume = 0; a.play().then(function(){ fade(vol, 1800); }).catch(function(){}); } }
+    function go(d){ var wasOn = playing; fade(0, playing ? 500 : 0, function(){ pos = (pos + d + order.length) % order.length; load(wasOn); }); }
+    function setPlay(on){ playing = on; mp.classList.toggle("is-playing", on); box.classList.toggle("is-open-eq", on);
+      if (on){ if (!a.src) load(false); a.volume = 0; a.play().then(function(){ fade(vol, 1800); }).catch(function(){ setPlay(false); }); }
+      else fade(0, 700, function(){ a.pause(); }); }
+    mkOrder(0); show();
+    btn.addEventListener("click", function(){
+      var open = !box.classList.contains("is-open");
+      box.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open); box.querySelector(".music__panel").setAttribute("aria-hidden", !open);
+      if (open && !playing && !a.dataset.started){ a.dataset.started = 1; setPlay(true); }
+    });
+    mp.querySelector(".mp__play").addEventListener("click", function(){ setPlay(!playing); });
+    mp.querySelector(".mp__next").addEventListener("click", function(){ go(1); });
+    mp.querySelector(".mp__prev").addEventListener("click", function(){ if (a.currentTime > 4){ a.currentTime = 0; return; } go(-1); });
+    mp.querySelector(".mp__shuf").addEventListener("click", function(){ shuffle = !shuffle; this.classList.toggle("is-on", shuffle); this.setAttribute("aria-pressed", shuffle); mkOrder(order[pos]); });
+    a.addEventListener("ended", function(){ pos = (pos+1) % order.length; load(true); });
+    a.addEventListener("timeupdate", function(){ bar.style.width = (a.duration ? a.currentTime/a.duration*100 : 0)+"%";
+      if (a.duration && a.duration - a.currentTime < 1.6 && a.volume > .05 && !a.dataset.out){ a.dataset.out = 1; fade(0, 1400); } });
+    a.addEventListener("play", function(){ delete a.dataset.out; });
+    document.addEventListener("visibilitychange", function(){ if (document.hidden && playing) a.pause(); else if (!document.hidden && playing) a.play().catch(function(){}); });
+  }
   function initMusic(){
     var S = window.WantedStore, box = document.querySelector(".music"); if (!S || !box) return;
+    // own audio files (preview only): a small player with shuffle and soft fades instead of the Spotify window
+    // tracks come from media/music/tracks.json if the salon adds licensed files there, else from the preview config;
+    // with none, the button falls back to the Spotify link set in the admin
+    var T = S.config.tracks || [];
+    if (T.length){ initPlayer(T); return; }
+    fetch("media/music/tracks.json", {cache:"no-cache"}).then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }).then(function(l){
+      if (l && l.length){ initPlayer(l); return; }
+      spotifyMode();
+    });
+  }
+  function spotifyMode(){
+    var S = window.WantedStore, box = document.querySelector(".music");
     var btn = box.querySelector(".music__btn"), panel = box.querySelector(".music__panel"), frame = box.querySelector(".music__frame"), cur = "";
     function apply(){ var e = musicEmbed(S.settingsNow().music); box.hidden = !e;
       if (!e){ frame.innerHTML = ""; cur = ""; box.classList.remove("is-open"); } else if (cur && cur !== e.src){ frame.innerHTML = ""; cur = ""; if (box.classList.contains("is-open")) load(); } }

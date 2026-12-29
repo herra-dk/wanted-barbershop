@@ -1,1 +1,4 @@
 preview-*.png
+# music: only licensed files, never commercial recordings
+media/music/*.mp3
+media/music/*.m4a

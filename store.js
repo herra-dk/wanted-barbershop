@@ -23,6 +23,7 @@
     loyalty: false,
     card: { size: 10, rewards: { 5: "Брада безплатно", 10: "Подстрижка безплатно" }, inviteBonus: 1 },
     remindWeeks: [2, 3, 4],
+    tracks: [],          // preview only: own audio files [{src:"media/music/x.mp3", title:"…", artist:"…"}]; never on the live site
     maxAhead: 2          // upcoming bookings one client may hold from the site (admin: no limit)
   };
   var OFF = {};          // days off (vacation), filled from the store: {"2027-01-05": "Отпуск"}
