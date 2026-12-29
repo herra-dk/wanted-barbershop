@@ -18,6 +18,9 @@
     hours: {1:[10,20],2:[10,20],3:[10,20],4:[10,20],5:[10,20],6:[10,18]}, // 0 = неделя, почивен
     daysAhead: 60,
     // loyalty card (rewards are placeholders until the shop confirms them)
+    // loyalty card + invite rewards: not agreed with the salon yet, so OFF on the live site, ON in the demo preview.
+    // Stamps already given stay stored; switching this back on shows them again.
+    loyalty: false,
     card: { size: 10, rewards: { 5: "Брада безплатно", 10: "Подстрижка безплатно" }, inviteBonus: 1 },
     remindWeeks: [2, 3, 4],
     maxAhead: 2          // upcoming bookings one client may hold from the site (admin: no limit)
@@ -263,7 +266,7 @@
         return f.F.getDoc(f.F.doc(f.db,"settings","main")).then(function(s){ SETTINGS = Object.assign({accountOnly:false}, s.exists() ? s.data() : {}); return SETTINGS; });
       }); },
       setSettings: function(p){ return ready.then(function(f){
-        var n = Object.assign({}, SETTINGS, p); return f.F.setDoc(f.F.doc(f.db,"settings","main"), {accountOnly:!!n.accountOnly}).then(function(){ SETTINGS = n; return n; });
+        var n = Object.assign({}, SETTINGS, p); return f.F.setDoc(f.F.doc(f.db,"settings","main"), {accountOnly:!!n.accountOnly, music:String(n.music||"").slice(0,300)}).then(function(){ SETTINGS = n; return n; });
       }); },
       blocked: function(){ return ready.then(function(f){
         return f.F.getDocs(f.F.collection(f.db,"blocked")).then(function(s){ var seen = {}, out = [];
@@ -310,6 +313,7 @@
     return {auth:auth, api:api};
   }
 
+  if (!FIREBASE) CONFIG.loyalty = true;
   var impl = FIREBASE ? firebase() : demo();
   window.WantedStore = {
     demo: !FIREBASE,
